@@ -2,9 +2,9 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171a48"><title>Mi Tienda · Toy Garage Kids</title>
 <meta name="description" content="Aplicación familiar independiente: administra tu catálogo de juguetes desde tu celular.">
-<link rel="stylesheet" href="../css/styles.css?v=tgk-layout-20261021-v14"><link rel="stylesheet" href="../css/familias.css?v=24-poster"><link rel="stylesheet" href="../css/payment-options.css?v=29"><link rel="stylesheet" href="./app.css?v=22-founder-panel"><link rel="stylesheet" href="../css/battle-arena.css?v=30"><link rel="stylesheet" href="../css/brand-identity.css?v=31">
+<link rel="stylesheet" href="../css/styles.css?v=tgk-layout-20261021-v14"><link rel="stylesheet" href="../css/familias.css?v=24-poster"><link rel="stylesheet" href="../css/payment-options.css?v=36-store-profiles"><link rel="stylesheet" href="./app.css?v=22-founder-panel"><link rel="stylesheet" href="../css/battle-arena.css?v=30"><link rel="stylesheet" href="../css/brand-identity.css?v=31">
 <link rel="icon" type="image/svg+xml" href="./icon.svg"><script defer src="../config.js"></script><script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-<script type="module" src="../js/familias.js?v=battle30"></script><script type="module" src="../js/battle-owner.js?v=30"></script><script defer src="./install.js?v=28-authorized"></script></head>
+<script type="module" src="../js/payment-profile.js?v=36"></script><script type="module" src="../js/familias.js?v=battle30"></script><script type="module" src="../js/battle-owner.js?v=30"></script><script defer src="./install.js?v=28-authorized"></script></head>
 <body class="family-body" data-app-mode="standalone" data-require-password="true">
 <header class="family-header"><span class="family-brand tgk-admin-app-brand"><img src="../assets/toy-garage-kids-logo.webp" alt="Logo de Toy Garage Kids" width="48" height="42"><span>TOY GARAGE KIDS<small>Tu tienda familiar de juguetes reutilizados</small></span></span><nav class="family-header-links" aria-label="Navegación de mi cuenta"><a id="headerPublicStore" href="#" hidden>🏠 Ver tienda</a><a id="headerManageStore" href="#" hidden>🧸 Panel</a><a class="family-back" id="headerMyAccount" href="#acceso">🔑 Ingresar</a></nav></header>
 <main class="family-shell">
@@ -93,6 +93,27 @@
     <label class="tgk-payment-choice"><input type="checkbox" name="arrange_with_adult" checked><span><strong>🤝 A convenir</strong><small>Se acuerda la modalidad directamente con el adulto vendedor.</small></span></label>
     <div class="tgk-payment-footer"><button type="submit" class="family-primary">💾 Guardar formas de pago</button><p id="familyPaymentStatus" role="status" aria-live="polite">No se solicitan ni publican cuentas bancarias.</p></div>
   </form>
+<form id="storePaymentProfileForm" class="tgk-owner-payment-profile" hidden>
+ <h3>🏦 Datos propios de transferencia y enlace de pago</h3>
+ <p>Solo el adulto propietario administra estos datos. No se hacen públicos hasta activar cada opción.</p>
+ <div class="tgk-owner-payment-grid">
+  <label>Titular<input name="bank_holder" maxlength="120" autocomplete="off"></label>
+  <label>RUT (opcional)<input name="bank_rut" maxlength="30" autocomplete="off"></label>
+  <label>Banco<input name="bank_name" maxlength="80" autocomplete="off"></label>
+  <label>Tipo de cuenta<input name="bank_account_type" maxlength="60" autocomplete="off"></label>
+  <label>Número de cuenta<input name="bank_account_number" maxlength="40" autocomplete="off"></label>
+  <label>Correo (opcional)<input name="bank_email" type="email" maxlength="150" autocomplete="off"></label>
+ </div>
+ <label class="tgk-owner-payment-check"><input name="show_bank_data" type="checkbox"> Autorizar que se muestren mi cuenta y QR bancario en la tienda pública</label>
+ <div class="tgk-owner-payment-grid">
+  <label>Proveedor<select name="online_provider"><option value="webpay">Webpay</option><option value="mercadopago">Mercado Pago</option><option value="flow">Flow</option><option value="khipu">Khipu</option><option value="otro">Otro compatible</option></select></label>
+  <label>Enlace de pago HTTPS<input name="online_payment_url" type="url" maxlength="600" placeholder="https://www.webpay.cl/..." autocomplete="off"></label>
+ </div>
+ <label class="tgk-owner-payment-check"><input name="show_online_payment" type="checkbox"> Publicar botón para mi enlace de pago</label>
+ <p class="tgk-owner-payment-hint">Usa únicamente el enlace de cobro de tu propio comercio. Toy Garage Kids no procesa ni verifica pagos.</p>
+ <button type="submit" class="tgk-orion-transfer-button">💾 Guardar mis datos de cobro</button>
+ <p id="storePaymentProfileStatus" role="status" aria-live="polite"></p>
+</form>
 </section>
 <section id="posterSettingsPane" class="family-panel family-area" hidden>
   <div class="family-row-between"><div><h2>🖨️ Editar mi afiche QR</h2><p>Juguetes usados que buscan nuevas aventuras. Personaliza el mensaje de tu pequeña feria familiar; el logo y el nombre se incorporan automáticamente.</p></div><span class="family-counter">TEXTO EDITABLE</span></div>
