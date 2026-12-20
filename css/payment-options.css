@@ -116,3 +116,19 @@
   .tgk-guest-fields{grid-template-columns:1fr}
   .tgk-create-order{width:100%}
 }
+
+
+/* V4.3 · Secuencia de pedido: folio primero, mensaje WhatsApp después. */
+.tgk-order-next-heading{font:900 13px/1.4 Nunito,Arial,sans-serif!important;color:#30215f!important;letter-spacing:.02em}
+.tgk-order-whatsapp,.tgk-owner-order-send{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 17px;border-radius:13px;max-width:100%;white-space:normal;
+  color:white!important;background:#138f55;border:1px solid #0f804c;
+  text-decoration:none;font:900 14px/1.4 Nunito,Arial,sans-serif;
+  box-shadow:0 3px 0 #087344;
+}
+.tgk-order-whatsapp:hover,.tgk-owner-order-send:hover{background:#0c7445}
+.tgk-order-whatsapp:focus-visible,.tgk-owner-order-send:focus-visible{outline:3px solid #20216d;outline-offset:3px}
+.tgk-order-help{font:700 12px/1.5 Nunito,Arial,sans-serif!important;color:#5a5276!important}
+.tgk-owner-order-send{font-size:12px;padding:9px 12px;box-shadow:none}
+.tgk-owner-order-hint{background:#fff5dc;border-radius:9px;padding:9px 11px;font-size:12px!important;color:#67512f!important}
