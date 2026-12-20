@@ -1,3 +1,4 @@
+import {createOrder,showOrderResult} from './order-checkout.js?v=38';
 /* Toy Garage Kids · V2.0: catálogo público independiente, navegación y consultas.
  * No se realizan pagos, reservas ni ofertas reales.
  * Cada carrito se guarda únicamente bajo el identificador de su propia tienda.
@@ -253,3 +254,25 @@ async function main(){
  loadCart();renderFilters();renderCatalogue();renderBattle();
 }
 main().catch(e=>{console.error(e);error('Error al cargar el catálogo de esta familia.');});
+
+
+// TGK V3.8: solicitudes reales solo con cuenta compradora adulta.
+let generatingFamilyOrder=false;
+$('createOrderBtn').addEventListener('click',async()=>{
+  if(generatingFamilyOrder||!store)return;
+  const selected=cart.map(id=>toys.find(t=>t.id===id))
+    .filter(t=>t&&t.status==='available'&&t.sale_mode==='fixed');
+  const root=$('orderResult'),button=$('createOrderBtn');
+  if(!selected.length){root.textContent='Primero agrega juguetes disponibles a tu selección.';return;}
+  generatingFamilyOrder=true;button.disabled=true;root.textContent='Registrando solicitud numerada...';
+  try{
+    const order=await createOrder({slug:store.slug,toys:selected});
+    showOrderResult(root,order,store.display_name);
+    button.textContent='✓ Folio registrado';
+  }catch(error){
+    console.error(error);root.replaceChildren();
+    const p=document.createElement('p');p.textContent=error?.message||'No se pudo registrar el pedido.';root.append(p);
+    const a=document.createElement('a');a.href='./comprador.html';a.textContent='🛍️ Ingresar como comprador adulto gratuito';root.append(a);
+    button.disabled=false;
+  }finally{generatingFamilyOrder=false;}
+});
