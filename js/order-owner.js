@@ -32,7 +32,9 @@ function ownerContactLink(contact,message,subject){
   const value=String(contact||'').trim();
   if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
     return 'mailto:'+encodeURIComponent(value)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
-  const digits=value.replace(/\D/g,'');
+  let digits=value.replace(/\D/g,'');
+  // Los celulares chilenos locales (9 dígitos iniciados en 9) requieren +56.
+  if(digits.length===9&&digits.startsWith('9'))digits='56'+digits;
   if(digits.length>=9&&digits.length<=15)
     return 'https://wa.me/'+digits+'?text='+encodeURIComponent(message);
   return '';
