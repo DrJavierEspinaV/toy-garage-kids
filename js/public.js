@@ -90,7 +90,7 @@ $('createOrderBtn').addEventListener('click',async()=>{
       name:$('guestName').value,contact:$('guestContact').value,
       adultConfirmed:$('guestAdultConfirm').checked,website:$('guestWebsite').value
     });
-    showOrderResult(root,result,'El Garage de Cristóbal',{sellerPhone:settings.whatsapp||'',catalogueUrl:location.href.split('#')[0]});
+    showOrderResult(root,result,'El Garage de Cristóbal',{sellerPhone:'',catalogueUrl:location.href.split('#')[0]});
     button.textContent='✓ Folio registrado';
   }catch(error){
     console.error(error);root.replaceChildren();
