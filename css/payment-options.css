@@ -58,3 +58,11 @@
 .tgk-owner-payment-profile button[type=submit]{align-self:flex-start}
 .tgk-online-payment-link{text-decoration:none}
 @media(max-width:640px){.tgk-owner-payment-profile{padding:14px}.tgk-owner-payment-grid{grid-template-columns:1fr}}
+
+
+/* V3.7: pago con tarjeta y QR específico de cada tienda. */
+.tgk-online-payment-box{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border:1px solid #d9d4ed;background:#fbfaff;border-radius:14px;max-width:580px}
+.tgk-online-payment-box .tgk-online-payment-label{font:700 13px/1.5 Nunito,Arial,sans-serif;color:#4e436f;margin:0}
+.tgk-online-payment-qr{padding:13px;border-radius:12px;background:#fff;border:1px solid #e7e4f1;display:flex;align-items:center;justify-content:center;min-width:190px;min-height:190px;max-width:100%;box-sizing:content-box}
+.tgk-online-payment-qr img,.tgk-online-payment-qr canvas{max-width:100%;height:auto}
+.tgk-online-payment-box .tgk-webpay-pending{margin:0}
