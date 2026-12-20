@@ -51,41 +51,65 @@ export async function createOrder({slug,toys,name,contact,adultConfirmed,website
   const {data:payment,error:paymentError}=await client.from('store_payment_public')
     .select('online_payment_url,online_provider').eq('slug',slug).maybeSingle();
   if(paymentError)console.warn('No se pudo consultar enlace de pago:',paymentError);
-  return { ...order,items:toys.map(t=>({title:t.title,price:t.price})),
+  return { ...order,items:(Array.isArray(order.items)?order.items.map(t=>({title:String(t.title||'Juguete'),price:Number(t.price_clp)||0})):toys.map(t=>({title:t.title,price:t.price}))),
     paymentUrl:validLink(payment?.online_payment_url),paymentProvider:payment?.online_provider||'webpay' };
 }
-export function showOrderResult(root,order,storeName){
+/* La consulta de WhatsApp siempre parte de un folio PERSISTIDO, jamás de un carrito suelto. */
+export function buildOrderInquiry(order,storeName,catalogueUrl){
+  return [
+    '🧸 TOY GARAGE KIDS · SOLICITUD DE COMPRA',
+    'Tienda: '+storeName,
+    '🧾 N.º DE PEDIDO: '+order.order_number,
+    '',
+    'Juguetes:',
+    ...order.items.map(t=>'• '+t.title+' — '+money(t.price)),
+    'TOTAL: '+money(order.total_clp),
+    catalogueUrl?'Catálogo: '+catalogueUrl:'',
+    '',
+    'Hola, soy el adulto comprador. ¿Puedes confirmar disponibilidad y estado de los juguetes?',
+    'Cuando confirmes, envíame el enlace de pago de esta tienda y coordinamos la entrega.',
+    'El pedido todavía no está pagado ni reservado.'
+  ].filter(Boolean).join('\\n');
+}
+export function whatsappLink(message,phone=''){
+  const digits=String(phone||'').replace(/[^0-9]/g,'');
+  return 'https://wa.me/'+(digits?digits:'')+'?text='+encodeURIComponent(message);
+}
+export function showOrderResult(root,order,storeName,{sellerPhone='',catalogueUrl=''}={}){
   root.replaceChildren();
   root.className='tgk-order-success';
-  const heading=text('h3','🧾 Solicitud registrada · '+order.order_number);
-  const info=text('p',storeName+' · Total referencial registrado: '+money(order.total_clp));
-  const warning=text('p','Estado: solicitud recibida. El vendedor puede contactarte para confirmar disponibilidad y entrega. No es una reserva ni un pago acreditado.');
-  const reference='Solicitud '+order.order_number+' · '+storeName+' · '+money(order.total_clp);
-  const copy=text('button','📋 Copiar folio y total');
-  copy.type='button';copy.className='tgk-orion-copy';
+  const heading=text('h3','🧾 Pedido '+order.order_number);
+  const info=text('p',storeName+' · Total registrado: '+money(order.total_clp));
+  const warning=text('p','Solicitud recibida. Paso siguiente: envía este número al vendedor por WhatsApp. Espera la confirmación de disponibilidad ANTES de pagar.');
+  const message=buildOrderInquiry(order,storeName,catalogueUrl);
+  const next=text('p','PASO 2 · Enviar solicitud al vendedor','tgk-order-next-heading');
+  const link=text('a','📲 Enviar pedido '+order.order_number+' por WhatsApp');
+  link.className='tgk-order-whatsapp';
+  link.href=whatsappLink(message,sellerPhone);
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  const nextNote=text('p',sellerPhone
+    ?'Se abrirá WhatsApp del adulto vendedor con el folio y la lista. Debes pulsar Enviar para completar la consulta.'
+    :'Se abrirá WhatsApp con el texto y folio preparado. Elige el adulto vendedor como destinatario y pulsa Enviar.',
+    'tgk-order-help');
+  const copy=text('button','📋 Copiar pedido completo y folio');
+  copy.type='button';
+  copy.className='tgk-orion-copy';
   const copied=text('span','');
   copied.setAttribute('role','status');
   copy.addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText(reference);copied.textContent='✓ Datos copiados.';}
-    catch{copied.textContent='Copia el número de solicitud que aparece arriba.';}
+    try{
+      await navigator.clipboard.writeText(message);
+      copied.textContent='✓ Pedido y folio copiados. Compártelos con el vendedor.';
+    }catch{
+      copied.textContent='No se pudo copiar automáticamente. Conserva el número visible.';
+    }
   });
-  root.append(heading,info,warning,copy,copied);
+  root.append(heading,info,warning,next,link,nextNote,copy,copied);
   if(order.paymentUrl){
-    const payment=text('a','💳 Abrir '+(order.paymentProvider==='webpay'?'Webpay':'enlace de pago')+' de la tienda');
-    payment.className='tgk-orion-transfer-button tgk-online-payment-link';
-    payment.href=order.paymentUrl;payment.target='_blank';payment.rel='noopener noreferrer';
-    root.append(text('p','Antes de pagar, confirma la disponibilidad con el adulto vendedor. En Webpay escribe el folio como referencia si existe ese campo; de lo contrario, comparte el folio y comprobante con el vendedor.'),payment);
+    const payNote=text('p',
+      'Una vez que el vendedor confirme disponibilidad, podrás pagar mediante el enlace Webpay de esta tienda. No transfieras antes de recibir su confirmación.',
+      'tgk-order-help');
+    root.append(payNote);
   }
-  const summary=['SOLICITUD '+order.order_number,'Tienda: '+storeName,
-    ...order.items.map(t=>'• '+t.title+' — '+money(t.price)),
-    'Total referencial: '+money(order.total_clp),
-    'Pendiente de confirmación del vendedor. ¿Podemos acordar disponibilidad y entrega?'].join('\n');
-  const share=text('button','📩 Copiar solicitud para enviarla al vendedor');
-  share.type='button';share.className='tgk-orion-copy';
-  const note=text('span','');note.setAttribute('role','status');
-  share.addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText(summary);note.textContent='✓ Mensaje copiado. Envíalo al adulto responsable.';}
-    catch{note.textContent='No se pudo copiar. Utiliza el folio visible.';}
-  });
-  root.append(share,note);
 }
