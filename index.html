@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./css/family-entry.css?v=17b">
 <link rel="stylesheet" href="./css/brand-identity.css?v=31">
 <link rel="stylesheet" href="./css/payment-options.css?v=38-order-number">
+  <link rel="stylesheet" href="./css/founder-header.css?v=40-shared-layout">
   <script defer src="./config.js"></script>
   <script type="module" src="./js/public.js?v=order38"></script>
   
@@ -20,10 +21,13 @@
 <script type="module" src="./js/payment-public.js?v=37-store-webpay-qr"></script>
 <script defer src="./js/store-entry.js?v=27-acquisition"></script>
 </head>
-<body>
+<body class="tgk-founder-page">
 
   <div class="top-strip">
-    <span class="top-strip-message">✨ TOY GARAGE KIDS · TU TIENDA FAMILIAR DE JUGUETES REUTILIZADOS ✨</span>
+    <a class="top-strip-message tgk-platform-signature" href="./plataforma.html" aria-label="Conocer la aplicación Toy Garage Kids">
+      <img src="./assets/toy-garage-kids-logo.webp" alt="Logo de la aplicación Toy Garage Kids" width="48" height="36">
+      <span><strong>TOY GARAGE KIDS</strong><small>Tu tienda familiar de juguetes reutilizados</small></span>
+    </a>
     <nav class="mobile-section-nav" aria-label="Navegación por secciones, versión móvil">
       <a href="#inicio">🏠 Inicio</a>
       <a href="./comprador.html" class="tgk-buyer-free-link">🛍️ Comprador gratis</a><a href="./proximamente.html" class="mobile-family-join" data-create-store>🏪 Crear mi tienda</a><a href="./mi-tienda/#acceso">🔑 Mi cuenta</a>
@@ -34,10 +38,29 @@
     </nav>
   </div>
   <div id="demoPublicBanner" class="demo-public-banner" hidden>🧪 CATÁLOGO DE EJEMPLO · Estos juguetes son ficticios y no están a la venta.</div>
-  <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Toy Garage Kids, inicio"><img class="brand-logo" src="./assets/toy-garage-kids-logo.webp" alt="Logo de Toy Garage Kids, plataforma de tiendas familiares" width="260" height="195"><span class="brand-words">TOY GARAGE <em>KIDS</em><small>PLATAFORMA DE JUGUETES REUTILIZADOS</small></span></a>
-    <nav class="main-nav" aria-label="Navegación"><a href="#catalogo">Explorar</a><a href="#battle">⚡ Battle Arena</a><a href="#radar">📡 Toy Radar</a><a href="#como-funciona">¿Cómo funciona?</a><a href="./comprador.html" class="tgk-buyer-free-link">🛍️ Comprar</a><a href="./proximamente.html" class="main-family-join" data-create-store>🏪 Crear mi tienda</a><a href="./mi-tienda/#acceso" class="tgk-account-quick" aria-label="Mi cuenta de propietario" title="Mi cuenta">🔑</a></nav>
-    <button id="basketBtn" class="basket-btn" type="button" aria-label="Abrir selección">🎒 Mi selección <span id="basketCount">0</span></button>
+  <header class="site-header tgk-founder-header">
+    <a href="#inicio" class="tgk-founder-header-brand" aria-label="Volver al inicio de El Garage de Cristóbal">
+      <span class="tgk-founder-header-media">
+        <img src="./assets/el-garage-de-cristobal-v2.webp" alt="" width="98" height="90">
+      </span>
+      <span class="tgk-founder-header-copy">
+        <strong>EL GARAGE DE CRISTÓBAL</strong>
+        <small>TIENDA FUNDADORA · JUGUETES REUTILIZADOS</small>
+      </span>
+    </a>
+    <nav class="main-nav tgk-founder-desktop-nav" aria-label="Secciones de El Garage de Cristóbal">
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">🧸 Juguetes</a>
+      <a href="#battle">⚡ Battle Arena</a>
+      <a href="#radar">📡 Toy Radar</a>
+      <a href="#como-funciona">¿Cómo funciona?</a>
+      <a href="./comprador.html" class="tgk-buyer-free-link">🛍️ Comprar</a>
+      <a href="./proximamente.html" class="main-family-join" data-create-store>🏪 Crear mi tienda</a>
+    </nav>
+    <div class="tgk-founder-header-actions">
+      <a href="./mi-tienda/#acceso" class="tgk-founder-account" aria-label="Mi cuenta y panel privado" title="Mi cuenta">🔑</a>
+      <button id="basketBtn" class="basket-btn" type="button" aria-label="Abrir selección">🎒 Mi selección <span id="basketCount">0</span></button>
+    </div>
   </header>
   <main>
     <section id="inicio" class="hero page-shell">
