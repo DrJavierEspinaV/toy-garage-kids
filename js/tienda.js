@@ -1,4 +1,4 @@
-import {createOrder,showOrderResult} from './order-checkout.js?v=43';
+import {createOrder,showOrderResult} from './order-checkout.js?v=44';
 /* Toy Garage Kids · V2.0: catálogo público independiente, navegación y consultas.
  * No se realizan pagos, reservas ni ofertas reales.
  * Cada carrito se guarda únicamente bajo el identificador de su propia tienda.
