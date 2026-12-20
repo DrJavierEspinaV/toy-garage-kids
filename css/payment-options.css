@@ -43,3 +43,18 @@
 .tgk-orion-qr-label{font:700 12px/1.5 Nunito,Arial,sans-serif;color:#4f4276;margin:12px 0 5px}
 .tgk-orion-transfer-qr{display:flex;justify-content:center;align-items:center;background:white;border:1px solid #e2dff1;border-radius:12px;padding:13px;width:max-content;max-width:100%;min-height:240px;margin:8px 0 16px}
 .tgk-orion-transfer-qr img,.tgk-orion-transfer-qr canvas{max-width:100%;height:auto}
+
+
+/* TGK V3.6 · Datos de cobro independientes (solo panel privado del propietario) */
+.tgk-owner-payment-profile{margin-top:22px;padding:20px;border:1px solid #e4e1f2;border-radius:16px;background:#faf9ff;display:flex;flex-direction:column;gap:13px}
+.tgk-owner-payment-profile[hidden]{display:none!important}
+.tgk-owner-payment-profile h3{font:800 19px/1.2 Nunito,Arial,sans-serif;color:#352568;margin:0}
+.tgk-owner-payment-profile p{font:600 12px/1.5 Nunito,Arial,sans-serif;color:#5f587a;margin:0}
+.tgk-owner-payment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}
+.tgk-owner-payment-grid label{display:flex;flex-direction:column;gap:5px;font:800 12px/1.4 Nunito,Arial,sans-serif;color:#41356a}
+.tgk-owner-payment-grid input,.tgk-owner-payment-grid select{width:100%;box-sizing:border-box;border:1px solid #cac5df;border-radius:9px;background:white;padding:10px;min-height:40px;font:600 13px/1.4 Nunito,Arial,sans-serif;color:#302454}
+.tgk-owner-payment-check{display:flex;gap:9px;align-items:flex-start;font:800 13px/1.4 Nunito,Arial,sans-serif;color:#352568}
+.tgk-owner-payment-check input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
+.tgk-owner-payment-profile button[type=submit]{align-self:flex-start}
+.tgk-online-payment-link{text-decoration:none}
+@media(max-width:640px){.tgk-owner-payment-profile{padding:14px}.tgk-owner-payment-grid{grid-template-columns:1fr}}
