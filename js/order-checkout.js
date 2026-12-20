@@ -18,27 +18,35 @@ function newRequestId(){
   if(!globalThis.crypto?.randomUUID)throw new Error('Tu navegador no permite generar identificadores seguros. Actualiza Chrome o Edge.');
   return crypto.randomUUID();
 }
-export async function createOrder({slug,toys}){
+// No se exige cuenta: el adulto declara su responsabilidad y proporciona un dato
+// de contacto accesible únicamente para el vendedor propietario de la tienda.
+export async function createOrder({slug,toys,name,contact,adultConfirmed,website='' }){
   if(!Array.isArray(toys)||!toys.length)throw new Error('Selecciona al menos un juguete.');
+  if(adultConfirmed!==true)throw new Error('La solicitud debe enviarla un adulto responsable.');
+  const value=String(contact||'').trim();
+  const email=/^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$/.test(value);
+  const phone=/^\\+?[0-9() .\\-]{9,25}$/.test(value)&&
+    /^[0-9]{9,15}$/.test(value.replace(/[^0-9]/g,''));
+  if(!email&&!phone)throw new Error('Escribe un correo o un WhatsApp válido para coordinar la compra.');
   const client=await getClient();
   if(!client)throw new Error('No hay conexión a la base de datos.');
-  const {data:session,error:authError}=await client.auth.getUser();
-  if(authError||!session?.user?.email_confirmed_at)
-    throw new Error('Para obtener un folio, inicia sesión con una cuenta de comprador adulto y correo confirmado en «Comprador gratis».');
-  const {data:profile,error:profileError}=await client.from('tgk_buyer_profiles')
-    .select('adult_declared').eq('user_id',session.user.id).maybeSingle();
-  if(profileError)throw profileError;
-  if(!profile?.adult_declared)
-    throw new Error('Antes de solicitar un pedido, activa el perfil de comprador adulto en «Comprador gratis».');
   const idempotencyKey='tgk-order-attempt:'+slug+':'+toys.map(t=>t.id).sort().join(',');
   let requestId;
   try{requestId=sessionStorage.getItem(idempotencyKey);}catch{}
   if(!requestId){requestId=newRequestId();try{sessionStorage.setItem(idempotencyKey,requestId);}catch{}}
-  const {data,error}=await client.rpc('tgk_create_order',{
-    p_store_slug:slug,p_toy_ids:toys.map(t=>t.id),p_request_id:requestId
-  });
-  if(error)throw new Error(error.message||'No se pudo generar el número de solicitud.');
-  const order=Array.isArray(data)?data[0]:data;
+  const {data,error}=await client.functions.invoke('tgk-guest-checkout',{body:{
+    slug,toyIds:toys.map(t=>t.id),requestId,
+    name:String(name||'').trim(),contact:value,adultConfirmed:true,website
+  }});
+  if(error){
+    let message='No pudimos registrar tu solicitud. Intenta nuevamente.';
+    try{
+      const details=await error.context?.json?.();
+      if(details?.error)message=details.error;
+    }catch{}
+    throw new Error(message);
+  }
+  const order=data;
   if(!order?.order_number)throw new Error('El servidor no confirmó el folio de solicitud.');
   const {data:payment,error:paymentError}=await client.from('store_payment_public')
     .select('online_payment_url,online_provider').eq('slug',slug).maybeSingle();
@@ -51,7 +59,7 @@ export function showOrderResult(root,order,storeName){
   root.className='tgk-order-success';
   const heading=text('h3','🧾 Solicitud registrada · '+order.order_number);
   const info=text('p',storeName+' · Total referencial registrado: '+money(order.total_clp));
-  const warning=text('p','Estado: pendiente de confirmación del adulto vendedor. No reserva los juguetes ni acredita un pago. Confirma disponibilidad y monto antes de pagar.');
+  const warning=text('p','Estado: solicitud recibida. El vendedor puede contactarte para confirmar disponibilidad y entrega. No es una reserva ni un pago acreditado.');
   const reference='Solicitud '+order.order_number+' · '+storeName+' · '+money(order.total_clp);
   const copy=text('button','📋 Copiar folio y total');
   copy.type='button';copy.className='tgk-orion-copy';
@@ -66,7 +74,7 @@ export function showOrderResult(root,order,storeName){
     const payment=text('a','💳 Abrir '+(order.paymentProvider==='webpay'?'Webpay':'enlace de pago')+' de la tienda');
     payment.className='tgk-orion-transfer-button tgk-online-payment-link';
     payment.href=order.paymentUrl;payment.target='_blank';payment.rel='noopener noreferrer';
-    root.append(payment,text('p','Escribe el folio en el campo de referencia/comentarios de la pasarela si existe. Si no, comparte el folio y comprobante con el adulto vendedor.'));
+    root.append(text('p','Antes de pagar, confirma la disponibilidad con el adulto vendedor. En Webpay escribe el folio como referencia si existe ese campo; de lo contrario, comparte el folio y comprobante con el vendedor.'),payment);
   }
   const summary=['SOLICITUD '+order.order_number,'Tienda: '+storeName,
     ...order.items.map(t=>'• '+t.title+' — '+money(t.price)),
