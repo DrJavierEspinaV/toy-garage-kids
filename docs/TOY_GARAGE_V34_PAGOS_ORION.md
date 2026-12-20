@@ -24,3 +24,12 @@ Para completar: verificar en Portal Transbank el producto Webpay.cl, la habilita
 - `css/payment-options.css`: estilos y adaptación móvil.
 - `index.html`, `tienda.html`: actualización de parámetros de caché.
 - `public.store_payment_options`: dos filas insertadas y verificadas; las banderas pueden modificarse después en cada panel.
+
+## Actualización V3.5 — QR bancario y CTA (20-12-2026)
+- Se añadió a ambas tiendas piloto un botón visible: «🏦 Ver QR y datos para transferir».
+- Abre un desplegable con datos y un QR generado por QRCode.js (CDN ya utilizado en otros módulos), cuyo contenido es texto bancario legible al escanear; no es una transacción de banco ni un cobro automático.
+- El botón «Copiar datos para transferencia» continúa disponible.
+- El QR de referencia también se entregó como PNG descargable para impresión privada.
+- Archivos modificados: `js/payment-public.js`, `css/payment-options.css`, `index.html` y `tienda.html`, con versionado de caché V3.5.
+- Antecedente histórico: se encontró un enlace Webpay 2023 de «MAXILOFACIAL PRO MAS», y una notificación de desafiliación de un comercio Transbank en octubre 2024. Ninguno acredita una cuenta activa de Webpay para ORION HEALTH SpA y juguetes; no se habilita ese enlace.
+- Para un botón con tarjeta real, recuperar y comprobar un vínculo Webpay.cl asociado al comercio habilitado para esta actividad, registrar identificadores de venta y reconciliar abonos. Hasta entonces se muestra el aviso «Webpay pendiente».
