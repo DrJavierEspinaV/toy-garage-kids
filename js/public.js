@@ -1,4 +1,4 @@
-import {createOrder,showOrderResult} from './order-checkout.js?v=44';
+import {createOrder,showOrderResult} from './order-checkout.js?v=46-nombres';
 import {readToys,readSettings,readBasket,writeBasket,watchUpdates,money,escapeHtml,drawToy,grades,categories,statuses,copyText,toast,isLive,safeImageUrl} from './common.js?v=multi16';
 let toys=[],settings={},basket=readBasket(),selectedCategory='Todas',searchTerm='',sortMode='newest';
 const $=id=>document.getElementById(id);
