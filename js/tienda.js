@@ -1,4 +1,4 @@
-import {createOrder,showOrderResult} from './order-checkout.js?v=42';
+import {createOrder,showOrderResult} from './order-checkout.js?v=43';
 /* Toy Garage Kids · V2.0: catálogo público independiente, navegación y consultas.
  * No se realizan pagos, reservas ni ofertas reales.
  * Cada carrito se guarda únicamente bajo el identificador de su propia tienda.
@@ -168,37 +168,6 @@ function renderCart(){
  }
  $('shareBasket').disabled=!selected.length;
 }
-function buildInquiry(){
- const selected=cart.map(id=>toys.find(t=>t.id===id)).filter(Boolean);
- if(!selected.length)return '';
- const total=selected.reduce((n,t)=>n+Number(t.price||0),0);
- return '¡Hola! Soy un adulto interesado en estos juguetes de '+store.display_name+':\n'
-  +selected.map(t=>'• '+t.title+' — '+money(t.price)).join('\n')
-  +'\nTotal referencial: '+money(total)
-  +'\nCatálogo: '+location.href.split('#')[0]
-  +'\n¿Podemos confirmar disponibilidad, estado del producto y una forma segura de coordinar la entrega?\n'
-  +'Entiendo que esto no realiza pagos ni confirma reservas.';
-}
-async function inquiry(){
- if(!store||!cart.length)return;
- const message=buildInquiry();
- const phone=String(store.contact_whatsapp||'').replace(/\D/g,'');
- if(phone){
-   const dest='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
-   window.open(dest,'_blank','noopener');
-   notify('Abriendo WhatsApp del adulto responsable para consultar.');
-   return;
- }
- if(navigator.share){
-   try{
-     await navigator.share({title:'Consulta · '+store.display_name,text:message,url:location.href.split('#')[0]});
-     notify('Consulta compartida. Recuerda enviarla al adulto responsable.');
-     return;
-   }catch(e){if(e.name==='AbortError')return;}
- }
- const copied=await copyText(message);
- notify(copied?'Consulta copiada. Envíala al adulto administrador de la tienda.':'No se pudo compartir. Copia el enlace y contacta al adulto.');
-}
 async function main(){
  if(!validSlug.test(slug)||slug.length>80)return error('El enlace de esta tienda no es válido.');
  if(!isLive())return error('La tienda no está disponible en este momento.');
@@ -213,7 +182,6 @@ async function main(){
  if(itemsError)return error('No se pudo cargar el inventario de esta familia.');
  store=shop;toys=items||[];
  document.body.dataset.theme=['galaxia','caramelo','menta','sol','oceano'].includes(shop.theme_preset)?shop.theme_preset:'galaxia';
- $('shareBasket').textContent=String(store.contact_whatsapp||'').trim()?'📲 Consultar por WhatsApp':'📩 Compartir consulta de compra';
  $('publicStore').hidden=false;$('storeError').hidden=true;
  document.title=store.display_name+' · Toy Garage Kids';
  $('publicTitle').textContent=store.display_name;
@@ -246,7 +214,6 @@ async function main(){
  $('basketBtn').addEventListener('click',()=>{$('basketDialog').showModal();});
  $('closeBasket').addEventListener('click',()=>$('basketDialog').close());
  $('closeToy').addEventListener('click',()=>$('toyDialog').close());
- $('shareBasket').addEventListener('click',inquiry);
  for(const dialogId of ['basketDialog','toyDialog']){
   const d=$(dialogId);d.addEventListener('click',event=>{
    if(event.target===d)d.close();
@@ -260,7 +227,7 @@ main().catch(e=>{console.error(e);error('Error al cargar el catálogo de esta fa
 // TGK V4.2: solicitudes numeradas abiertas a adultos sin crear cuenta.
 function resetOrderView(){
   const button=$('createOrderBtn');
-  if(button){button.disabled=false;button.textContent='🧾 Solicitar pedido con folio · Sin registro';}
+  if(button){button.disabled=false;button.textContent='🧾 Generar folio y preparar WhatsApp';}
   const result=$('orderResult');if(result){result.replaceChildren();result.className='tgk-order-result';}
 }
 let generatingFamilyOrder=false;
@@ -276,7 +243,7 @@ $('createOrderBtn').addEventListener('click',async()=>{
       name:$('guestName').value,contact:$('guestContact').value,
       adultConfirmed:$('guestAdultConfirm').checked,website:$('guestWebsite').value
     });
-    showOrderResult(root,order,store.display_name);
+    showOrderResult(root,order,store.display_name,{sellerPhone:store.contact_whatsapp||'',catalogueUrl:location.href.split('#')[0]});
     button.textContent='✓ Folio registrado';
   }catch(error){
     console.error(error);root.replaceChildren();
