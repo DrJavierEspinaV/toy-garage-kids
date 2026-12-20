@@ -70,16 +70,38 @@ function addBankDetails(data){
 function addOnlineLink(data){
   const url=safePaymentUrl(data.online_payment_url);
   if(!url)return;
+  const provider={webpay:'Webpay',mercadopago:'Mercado Pago',flow:'Flow',khipu:'Khipu'}[data.online_provider]||'proveedor de pago';
+  const box=document.createElement('div');
+  box.className='tgk-online-payment-box';
   const link=document.createElement('a');
   link.href=url;link.target='_blank';link.rel='noopener noreferrer';
   link.className='tgk-orion-transfer-button tgk-online-payment-link';
-  const provider={webpay:'Webpay',mercadopago:'Mercado Pago',flow:'Flow',khipu:'Khipu'}[data.online_provider]||'proveedor de pago';
-  link.textContent='💳 Ir al enlace de pago · '+provider;
-  root.append(link);
+  link.textContent='💳 Pagar con tarjeta · '+provider;
+  box.append(link);
+  const qrLabel=document.createElement('p');
+  qrLabel.className='tgk-online-payment-label';
+  qrLabel.textContent='También puedes escanear este QR para abrir el enlace de pago de esta tienda:';
+  box.append(qrLabel);
+  const qr=document.createElement('div');
+  qr.className='tgk-online-payment-qr';
+  qr.setAttribute('aria-label','Código QR del enlace de pago de esta tienda');
+  box.append(qr);
+  if(typeof window.QRCode==='function'){
+    try{
+      new window.QRCode(qr,{
+        text:url,width:190,height:190,colorDark:'#171231',
+        colorLight:'#ffffff',correctLevel:window.QRCode.CorrectLevel.M
+      });
+    }catch(error){
+      console.error('No se pudo generar el QR del enlace de pago:',error);
+      qr.textContent='QR no disponible. Utiliza el botón Webpay.';
+    }
+  }else qr.textContent='QR no disponible. Utiliza el botón Webpay.';
   const warning=document.createElement('p');
   warning.className='tgk-webpay-pending';
-  warning.textContent='El pago se realiza fuera de Toy Garage Kids; el botón no verifica el monto, el abono ni la reserva del juguete.';
-  root.append(warning);
+  warning.textContent='Comprueba la tienda y el monto antes de confirmar el pago en '+provider+'. Toy Garage Kids no verifica automáticamente el abono ni reserva el juguete.';
+  box.append(warning);
+  root.append(box);
 }
 async function start(){
   if(!root||!result)return;
