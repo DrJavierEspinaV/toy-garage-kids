@@ -166,7 +166,7 @@ function renderCart(){
   const row=node('div','family-public-cart-item');
   row.append(node('strong','','TOTAL REFERENCIAL'),node('strong','',money(total)));root.append(row);
  }
- $('shareBasket').disabled=!selected.length;
+ $('createOrderBtn').disabled=!selected.length;
 }
 async function main(){
  if(!validSlug.test(slug)||slug.length>80)return error('El enlace de esta tienda no es válido.');
