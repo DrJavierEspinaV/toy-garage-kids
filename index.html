@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="./css/mobile-nav.css?v=20261021-v1">
   <link rel="stylesheet" href="./css/family-entry.css?v=17b">
 <link rel="stylesheet" href="./css/brand-identity.css?v=31">
-<link rel="stylesheet" href="./css/payment-options.css?v=38-order-number">
+<link rel="stylesheet" href="./css/payment-options.css?v=guest42">
   <link rel="stylesheet" href="./css/founder-header.css?v=40-shared-layout">
   <script defer src="./config.js"></script>
-  <script type="module" src="./js/public.js?v=order38"></script>
+  <script type="module" src="./js/public.js?v=guest42"></script>
   
   <script type="module" src="./js/radar-network.js?v=23-real-list"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -145,7 +145,17 @@
   </main>
   <footer class="site-footer"><div class="page-shell footer-in"><div><strong>🧸 EL GARAGE DE CRISTÓBAL</strong><p>Mis juguetes buscan nuevas aventuras.</p><a class="tgk-platform-footer-mark" href="./plataforma.html" aria-label="Conocer la plataforma Toy Garage Kids"><img src="./assets/toy-garage-kids-logo.webp" width="45" height="34" alt="Logo de Toy Garage Kids"><span>Una tienda de <strong>Toy Garage Kids</strong><small>Tu tienda familiar de juguetes reutilizados</small></span></a></div><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><a href="./afiche.html">🖨️ Ver afiche QR</a><a href="./proximamente.html" data-create-store>🏪 Crear mi tienda</a> <a href="./mi-tienda/#acceso">🔑 Mi cuenta</a></div></div><p class="footer-note">Proyecto familiar. Juguetes usados; revisa fotografías y estado antes de comprar.</p></footer>
   <dialog id="toyModal" class="toy-dialog" aria-labelledby="modalTitle"><button class="close-modal" id="closeModal" aria-label="Cerrar">✕</button><div id="toyModalContent"></div></dialog>
-  <dialog id="basketDialog" class="basket-dialog" aria-labelledby="basketTitle"><div class="basket-header"><h2 id="basketTitle">🎒 Mi selección</h2><button class="close-modal-inline" id="closeBasket" aria-label="Cerrar">✕</button></div><div id="basketContent"></div><div class="basket-footer"><button type="button" class="tgk-orion-transfer-button tgk-create-order" id="createOrderBtn">🧾 Generar solicitud con folio</button><div id="orderResult" class="tgk-order-result" role="status" aria-live="polite"></div><button type="button" class="action action-primary" id="shareBasket">📩 CONSULTAR DISPONIBILIDAD</button><p>Esto no realiza pagos ni confirma una reserva. Un adulto coordinará contigo.</p></div></dialog>
+  <dialog id="basketDialog" class="basket-dialog" aria-labelledby="basketTitle"><div class="basket-header"><h2 id="basketTitle">🎒 Mi selección</h2><button class="close-modal-inline" id="closeBasket" aria-label="Cerrar">✕</button></div><div id="basketContent"></div><div class="basket-footer"><div class="tgk-guest-checkout" id="guestCheckout">
+  <p class="tgk-checkout-label">🛍️ Pedido sin registro · Compra coordinada por adultos</p>
+  <div class="tgk-guest-fields">
+    <label>Nombre del adulto (opcional)<input id="guestName" type="text" maxlength="80" autocomplete="name" placeholder="Nombre"></label>
+    <label>WhatsApp o correo del adulto <span aria-hidden="true">*</span><input id="guestContact" type="text" maxlength="150" autocomplete="email" placeholder="Ej.: +56912345678 o correo@ejemplo.cl" required></label>
+  </div>
+  <label class="tgk-guest-adult"><input id="guestAdultConfirm" type="checkbox"> Soy mayor de 18 años y coordinaré personalmente el pedido y el pago.</label>
+  <input id="guestWebsite" class="tgk-guest-honeypot" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="tgk-checkout-privacy">Solo el adulto vendedor de esta tienda verá tu contacto. No necesitas crear una cuenta ni contraseña.</p>
+</div>
+<button type="button" class="tgk-orion-transfer-button tgk-create-order" id="createOrderBtn">🧾 Solicitar pedido con folio · Sin registro</button><div id="orderResult" class="tgk-order-result" role="status" aria-live="polite"></div><button type="button" class="action action-primary" id="shareBasket">📩 CONSULTAR DISPONIBILIDAD</button><p>Esto no realiza pagos ni confirma una reserva. Un adulto coordinará contigo.</p></div></dialog>
   <div id="toast" role="status" aria-live="polite" class="toast"></div>
 </body>
 </html>
