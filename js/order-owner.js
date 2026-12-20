@@ -20,7 +20,7 @@ async function load(){
   say('Consultando solicitudes...');
   const client=await getClient();
   const {data,error}=await client.from('tgk_orders')
-    .select('id,order_number,total_clp,status,items,created_at')
+    .select('id,order_number,total_clp,status,items,created_at,guest_name,guest_contact')
     .eq('store_id',currentStoreId).order('created_at',{ascending:false}).limit(50);
   if(attempt!==seq)return;
   if(error){say('No se pudieron cargar las solicitudes: '+error.message);return;}
@@ -35,7 +35,21 @@ async function load(){
     const names=(Array.isArray(order.items)?order.items:[])
       .map(item=>String(item.title||'Juguete')).join(' · ');
     const items=el('p',names,'tgk-owner-order-items');
+    const contact=order.guest_contact?el('p',
+      '👤 '+(order.guest_name||'Comprador adulto')+' · Contacto: '+order.guest_contact,
+      'tgk-owner-order-contact'):null;
     const actions=el('div',undefined,'tgk-owner-order-actions');
+    if(contact){
+      const copy=el('button','📋 Copiar contacto','tgk-orion-copy');
+      copy.type='button';
+      copy.addEventListener('click',async()=>{
+        try{
+          await navigator.clipboard.writeText(order.guest_contact);
+          say('Contacto copiado. Úsalo solo para coordinar esta solicitud.');
+        }catch{say('No se pudo copiar: selecciona el contacto mostrado.');}
+      });
+      actions.append(copy);
+    }
     const steps=order.status==='requested'?[['confirmed','✓ Confirmar disponibilidad'],['cancelled','✕ Cancelar']]:
       order.status==='confirmed'?[['paid','💳 Marcar pago verificado'],['cancelled','✕ Cancelar']]:[];
     for(const [target,label] of steps){
@@ -58,7 +72,7 @@ async function load(){
       });
       actions.append(button);
     }
-    card.append(header,date,items,actions);
+    card.append(header,date,items);if(contact)card.append(contact);card.append(actions);
     list.append(card);
   }
 }
