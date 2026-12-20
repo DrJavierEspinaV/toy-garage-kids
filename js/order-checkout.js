@@ -1,5 +1,5 @@
-/* TGK V3.8 — Solicitud con folio emitido por Supabase.
-   Requiere comprador adulto confirmado. No reserva ni confirma pagos. */
+/* TGK V4.2 — Solicitud con folio para comprador invitado adulto, sin cuenta.
+   Contacto privado para el vendedor. No reserva ni confirma pagos automáticamente. */
 import {getClient,money} from './common.js?v=auth-v27';
 
 const bankDomains=new Set(['www.webpay.cl','webpay.cl','www.mercadopago.cl','mercadopago.cl',
