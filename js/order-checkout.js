@@ -24,8 +24,8 @@ export async function createOrder({slug,toys,name,contact,adultConfirmed,website
   if(!Array.isArray(toys)||!toys.length)throw new Error('Selecciona al menos un juguete.');
   if(adultConfirmed!==true)throw new Error('La solicitud debe enviarla un adulto responsable.');
   const value=String(contact||'').trim();
-  const email=/^[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}$/.test(value);
-  const phone=/^\\+?[0-9() .\\-]{9,25}$/.test(value)&&
+  const email=/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(value);
+  const phone=/^\+?[0-9() .\-]{9,25}$/.test(value)&&
     /^[0-9]{9,15}$/.test(value.replace(/[^0-9]/g,''));
   if(!email&&!phone)throw new Error('Escribe un correo o un WhatsApp válido para coordinar la compra.');
   const client=await getClient();
@@ -69,7 +69,7 @@ export function buildOrderInquiry(order,storeName,catalogueUrl){
     'Hola, soy el adulto comprador. ¿Puedes confirmar disponibilidad y estado de los juguetes?',
     'Cuando confirmes, envíame el enlace de pago de esta tienda y coordinamos la entrega.',
     'El pedido todavía no está pagado ni reservado.'
-  ].filter(Boolean).join('\\n');
+  ].filter(Boolean).join('\n');
 }
 export function whatsappLink(message,phone=''){
   const digits=String(phone||'').replace(/[^0-9]/g,'');
