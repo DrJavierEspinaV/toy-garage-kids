@@ -52,7 +52,7 @@ function addOrionPaymentDetails(showTransfer){
     qrBox.className='tgk-orion-transfer-qr';
     qrBox.setAttribute('aria-label','QR con datos de transferencia a ORION HEALTH SpA');
     details.append(qrBox);
-    const qrPayload=['DATOS PARA TRANSFERENCIA BANCARIA',...rows.map(([label,value])=>label+': '+value)].join('\\n');
+    const qrPayload=['DATOS PARA TRANSFERENCIA BANCARIA',...rows.map(([label,value])=>label+': '+value)].join('\n');
     if(typeof window.QRCode==='function'){
       try{
         new window.QRCode(qrBox,{
