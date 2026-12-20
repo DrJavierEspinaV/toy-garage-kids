@@ -19,7 +19,7 @@ async function start(){
   }else if(['localhost','127.0.0.1',''].includes(location.hostname) || location.protocol==='file:'){showWorkspace();await refresh();}
   else {showLogin(); $('loginForm').hidden=true; authError('Administración deshabilitada: primero conecta Supabase en config.js. Esta página pública nunca habilita el editor de demostración.');}
 }
-async function refresh(){try{[toys,settings]=await Promise.all([readToys(),readSettings()]);renderInventory();fillSettings();await loadFounderPayment();window.dispatchEvent(new CustomEvent("tgk:owner-ready",{detail:{storeId:"d4549710-8c53-4901-bbee-f70fdb060f03",slug:"cristobal-isidora",displayName:"Toy Garage Kids"}}));}catch(e){console.error(e);toast('Error cargando datos. Revisa conexión y permisos.');}}
+async function refresh(){try{[toys,settings]=await Promise.all([readToys(),readSettings()]);renderInventory();fillSettings();await loadFounderPayment();window.dispatchEvent(new CustomEvent("tgk:owner-ready",{detail:{storeId:"d4549710-8c53-4901-bbee-f70fdb060f03",slug:"cristobal-isidora",displayName:"El Garage de Cristóbal"}}));}catch(e){console.error(e);toast('Error cargando datos. Revisa conexión y permisos.');}}
 function renderInventory(){
   const total=toys.length;
   const parts=[['Juguetes',total],['Disponibles',toys.filter(t=>t.status==='available').length],['Reservados',toys.filter(t=>t.status==='reserved').length],['Vendidos',toys.filter(t=>t.status==='sold').length]];
