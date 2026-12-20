@@ -1,4 +1,4 @@
-import {createOrder,showOrderResult} from './order-checkout.js?v=38';
+import {createOrder,showOrderResult} from './order-checkout.js?v=42';
 import {readToys,readSettings,readBasket,writeBasket,watchUpdates,money,escapeHtml,drawToy,grades,categories,statuses,copyText,toast,isLive,safeImageUrl} from './common.js?v=multi16';
 let toys=[],settings={},basket=readBasket(),selectedCategory='Todas',searchTerm='',sortMode='newest';
 const $=id=>document.getElementById(id);
@@ -80,10 +80,10 @@ $('basketContent').addEventListener('click',event=>{const b=event.target.closest
 $('shareBasket').addEventListener('click',shareSelection);
 watchUpdates(load);load();
 
-// TGK V3.8: carrito fundador. Consulta libre sin folio se mantiene.
+// TGK V4.2: pedidos como invitado adulto sin cuenta ni contraseña.
 function resetOrderView(){
   const button=$('createOrderBtn');
-  if(button){button.disabled=false;button.textContent='🧾 Generar solicitud con folio';}
+  if(button){button.disabled=false;button.textContent='🧾 Solicitar pedido con folio · Sin registro';}
   const result=$('orderResult');if(result){result.replaceChildren();result.className='tgk-order-result';}
 }
 let generatingFounderOrder=false;
@@ -95,13 +95,16 @@ $('createOrderBtn').addEventListener('click',async()=>{
   if(!selection.length){root.textContent='Primero agrega juguetes disponibles a tu selección.';return;}
   generatingFounderOrder=true;button.disabled=true;root.textContent='Registrando solicitud numerada...';
   try{
-    const result=await createOrder({slug:'cristobal-isidora',toys:selection});
+    const result=await createOrder({slug:'cristobal-isidora',toys:selection,
+      name:$('guestName').value,contact:$('guestContact').value,
+      adultConfirmed:$('guestAdultConfirm').checked,website:$('guestWebsite').value
+    });
     showOrderResult(root,result,'El Garage de Cristóbal');
     button.textContent='✓ Folio registrado';
   }catch(error){
     console.error(error);root.replaceChildren();
     const p=document.createElement('p');p.textContent=error?.message||'No se pudo registrar el pedido.';root.append(p);
-    const a=document.createElement('a');a.href='./comprador.html?volver='+encodeURIComponent(location.href.split('#')[0]);a.textContent='🛍️ Ingresar como comprador adulto gratuito';root.append(a);
+    // No se exige registro: ante un error el adulto puede corregir el formulario y reintentar.
     button.disabled=false;
   }finally{generatingFounderOrder=false;}
 });
