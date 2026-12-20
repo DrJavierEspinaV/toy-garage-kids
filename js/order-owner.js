@@ -6,19 +6,20 @@ const panel=document.getElementById('tgkOwnerOrdersPanel');
 const list=document.getElementById('tgkOwnerOrdersList');
 const notice=document.getElementById('tgkOwnerOrdersNotice');
 const refresh=document.getElementById('tgkOwnerOrdersRefresh');
-let currentStoreId=null,currentStoreSlug=null,paymentUrl='',seq=0;
+let currentStoreId=null,currentStoreSlug=null,currentStoreDisplayName='',paymentUrl='',seq=0;
 function buildOwnerMessage(order,kind='confirmed'){
   const lines=Array.isArray(order.items)?order.items:[];
   if(kind==='paid'){
     return [
-      '🧸 '+order.order_number+' · Toy Garage Kids',
+      '🧸 '+(currentStoreDisplayName||'Mi Tiendita Familiar').toLocaleUpperCase('es-CL')+' · ENTREGA DE PEDIDO',
+      '🧾 N.º de pedido: '+order.order_number,
       '¡Hola! Ya verificamos el pago de '+order.order_number+'.',
       'Gracias por tu compra. Coordinemos la entrega del juguete con el adulto responsable.',
       'No compartas direcciones personales ni información de menores.'
     ].join('\n');
   }
   return [
-    '🧸 TOY GARAGE KIDS · PEDIDO CONFIRMADO',
+    '🧸 '+(currentStoreDisplayName||'Mi Tiendita Familiar').toLocaleUpperCase('es-CL')+' · PEDIDO CONFIRMADO',
     '🧾 N.º de pedido: '+order.order_number,
     '¡Hola! Confirmamos disponibilidad para:',
     ...lines.map(t=>'• '+String(t.title||'Juguete')+' — '+money(t.price_clp)),
@@ -48,7 +49,7 @@ function ownerContactButton(order,kind){
     try{await navigator.clipboard.writeText(message);say('Mensaje del pedido '+order.order_number+' copiado.');}
     catch{say('No se pudo copiar automáticamente; revisa los datos de la solicitud.');}
   });
-  const linkUrl=ownerContactLink(order.guest_contact,message,'Toy Garage Kids · '+title+' · '+order.order_number);
+  const linkUrl=ownerContactLink(order.guest_contact,message,(currentStoreDisplayName||'Mi Tiendita Familiar')+' · '+title+' · '+order.order_number);
   const controls=[button];
   if(linkUrl){
     const link=el('a',linkUrl.startsWith('mailto:')?'✉️ Enviar por correo':'📲 Enviar por WhatsApp','tgk-owner-order-send');
@@ -152,6 +153,7 @@ if(panel&&list){
   window.addEventListener('tgk:owner-ready',event=>{
     currentStoreId=event.detail?.storeId||null;
     currentStoreSlug=event.detail?.slug||null;
+    currentStoreDisplayName=String(event.detail?.displayName||'').trim();
     panel.hidden=!currentStoreId;
     seq++;
     if(currentStoreId)load().catch(error=>say('Error: '+error.message));
