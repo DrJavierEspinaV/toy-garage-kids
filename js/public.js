@@ -1,4 +1,4 @@
-import {createOrder,showOrderResult} from './order-checkout.js?v=42';
+import {createOrder,showOrderResult} from './order-checkout.js?v=43';
 import {readToys,readSettings,readBasket,writeBasket,watchUpdates,money,escapeHtml,drawToy,grades,categories,statuses,copyText,toast,isLive,safeImageUrl} from './common.js?v=multi16';
 let toys=[],settings={},basket=readBasket(),selectedCategory='Todas',searchTerm='',sortMode='newest';
 const $=id=>document.getElementById(id);
@@ -57,15 +57,7 @@ function renderBasket(){
   $('basketContent').innerHTML=active.length?active.map(t=>`<div class="basket-item"><div><strong>${escapeHtml(t.emoji||'🧸')} ${escapeHtml(t.title)}</strong><div>${money(t.price)}</div></div><button type="button" data-remove="${escapeHtml(t.id)}" aria-label="Quitar ${escapeHtml(t.title)}">✕</button></div>`).join(''):'<p class="empty-state">Todavía no has elegido juguetes.</p>';
   const total=active.reduce((sum,t)=>sum+Number(t.price||0),0);
   if(active.length)$('basketContent').insertAdjacentHTML('beforeend',`<div class="basket-item"><strong>TOTAL REFERENCIAL</strong><strong>${money(total)}</strong></div>`);
-  $('shareBasket').disabled=active.length===0;
-}
-async function shareSelection(){
- const chosen=basket.map(id=>toys.find(t=>t.id===id)).filter(Boolean);if(!chosen.length)return;
- const msg=`Hola, soy un adulto interesado en estos juguetes de Toy Garage Kids:\n${chosen.map(t=>`• ${t.title} — ${money(t.price)}`).join('\n')}\nTotal referencial: ${money(chosen.reduce((x,t)=>x+Number(t.price||0),0))}\n¿Podemos confirmar disponibilidad, estado y entrega?`;
- const phone=String(settings.whatsapp||'').replace(/\D/g,'');
- if(phone){window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank','noopener');toast('Se abrió WhatsApp para coordinar con un adulto.');}
- else if(navigator.share){try{await navigator.share({title:'Consulta · Toy Garage Kids',text:msg});toast('Selección compartida.');}catch(err){if(err.name!=='AbortError')toast((await copyText(msg))?'Mensaje copiado.':'No se pudo compartir.');}}
- else toast((await copyText(msg))?'Consulta copiada. Pégala en un mensaje a un adulto.':'No se pudo copiar.');
+  $('createOrderBtn').disabled=active.length===0;
 }
 $('categoryFilters').addEventListener('click',event=>{const b=event.target.closest('[data-category]');if(!b)return;selectedCategory=b.dataset.category;renderFilters();renderCatalog();});
 $('searchInput').addEventListener('input',event=>{searchTerm=event.target.value;renderCatalog();});
@@ -77,13 +69,12 @@ $('toyModal').addEventListener('click',event=>{if(event.target===$('toyModal'))$
 $('basketBtn').addEventListener('click',()=>$('basketDialog').showModal());
 $('closeBasket').addEventListener('click',()=>$('basketDialog').close());
 $('basketContent').addEventListener('click',event=>{const b=event.target.closest('[data-remove]');if(!b)return;basket=basket.filter(id=>id!==b.dataset.remove);resetOrderView();writeBasket(basket);renderBasket();$('basketCount').textContent=basket.length;});
-$('shareBasket').addEventListener('click',shareSelection);
 watchUpdates(load);load();
 
 // TGK V4.2: pedidos como invitado adulto sin cuenta ni contraseña.
 function resetOrderView(){
   const button=$('createOrderBtn');
-  if(button){button.disabled=false;button.textContent='🧾 Solicitar pedido con folio · Sin registro';}
+  if(button){button.disabled=false;button.textContent='🧾 Generar folio y preparar WhatsApp';}
   const result=$('orderResult');if(result){result.replaceChildren();result.className='tgk-order-result';}
 }
 let generatingFounderOrder=false;
@@ -99,7 +90,7 @@ $('createOrderBtn').addEventListener('click',async()=>{
       name:$('guestName').value,contact:$('guestContact').value,
       adultConfirmed:$('guestAdultConfirm').checked,website:$('guestWebsite').value
     });
-    showOrderResult(root,result,'El Garage de Cristóbal');
+    showOrderResult(root,result,'El Garage de Cristóbal',{sellerPhone:settings.whatsapp||'',catalogueUrl:location.href.split('#')[0]});
     button.textContent='✓ Folio registrado';
   }catch(error){
     console.error(error);root.replaceChildren();
