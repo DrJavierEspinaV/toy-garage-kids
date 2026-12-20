@@ -23,3 +23,15 @@
  .tgk-public-payment{margin-left:12px;margin-right:12px;padding:16px}
  .tgk-public-payment-methods{flex-direction:column;align-items:flex-start}
 }
+
+/* V3.4: cuenta corporativa visible solo al desplegar detalles, en tiendas piloto. */
+.tgk-orion-payment-details{border:1px solid #d8d4ea;border-radius:13px;padding:13px 16px;background:#f9f8ff;max-width:670px}
+.tgk-orion-payment-details summary{cursor:pointer;font:800 14px/1.4 Nunito,Arial,sans-serif;color:#30245c}
+.tgk-orion-payment-details p{font:600 12px/1.5 Nunito,Arial,sans-serif;color:#5f587a;margin:11px 0}
+.tgk-orion-payment-details dl{display:grid;grid-template-columns:minmax(86px,120px) 1fr;gap:7px 11px;font:700 12px/1.45 Nunito,Arial,sans-serif;margin:12px 0}
+.tgk-orion-payment-details dt{color:#66617f}
+.tgk-orion-payment-details dd{margin:0;color:#28215c;overflow-wrap:anywhere}
+.tgk-orion-copy{font:800 12px/1.4 Nunito,Arial,sans-serif;cursor:pointer;border:1px solid #bdb3e6;border-radius:9px;background:white;padding:10px 13px;color:#392776}
+.tgk-orion-copy-status{font:700 12px/1.4 Nunito,Arial,sans-serif;color:#456d52;margin-left:12px}
+.tgk-webpay-pending{max-width:850px;font:700 12px/1.5 Nunito,Arial,sans-serif;color:#5e577b;background:#f4f2fa;border-left:3px solid #afa4d5;padding:10px 12px;border-radius:3px 9px 9px 3px}
+@media(max-width:550px){.tgk-orion-payment-details{padding:11px}.tgk-orion-payment-details dl{grid-template-columns:90px 1fr}.tgk-orion-copy-status{display:block;margin:8px 0 0}}
