@@ -1,0 +1,202 @@
+/* Toy Garage Kids V4.0 — barra corporativa compartida con las tiendas familiares.
+   La marca de la aplicación queda únicamente en la franja amarilla.
+   En la barra blanca aparece la identidad propia de El Garage de Cristóbal.
+   Este archivo está limitado a index.html y no cambia La Tienda de Isi. */
+
+.tgk-founder-page .top-strip-message.tgk-platform-signature{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:fit-content;
+  max-width:100%;
+  margin-inline:auto;
+  color:inherit;
+  font-size:10px;
+  letter-spacing:.06em;
+  text-decoration:none;
+}
+.tgk-founder-page .top-strip-message.tgk-platform-signature:hover{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.tgk-founder-page .tgk-platform-signature img{
+  display:block;
+  flex:0 0 auto;
+  width:46px;
+  height:34px;
+  object-fit:contain;
+}
+.tgk-founder-page .tgk-platform-signature>span{
+  display:flex;
+  align-items:flex-start;
+  flex-direction:column;
+  line-height:1.3;
+  text-align:left;
+}
+.tgk-founder-page .tgk-platform-signature strong{
+  font-size:12px;
+  letter-spacing:.065em;
+  font-weight:1000;
+}
+.tgk-founder-page .tgk-platform-signature small{
+  font-size:10px;
+  letter-spacing:0;
+  font-weight:800;
+}
+
+.tgk-founder-page .site-header.tgk-founder-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  height:108px;
+  min-height:108px;
+  padding:8px max(20px,calc((100vw - 1140px)/2));
+}
+.tgk-founder-header-brand{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:0 1 335px;
+  width:335px;
+  max-width:335px;
+  height:100%;
+  text-decoration:none;
+}
+.tgk-founder-header-media{
+  display:grid;
+  place-items:center;
+  flex:0 0 98px;
+  width:98px;
+  height:90px;
+  background:#fff;
+  border:1px solid #edeaf7;
+  box-shadow:0 4px 14px #21275a10;
+  border-radius:15px;
+  overflow:hidden;
+}
+.tgk-founder-header-media img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.tgk-founder-header-copy{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-width:0;
+  gap:5px;
+}
+.tgk-founder-header-copy strong{
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  font:700 23px/1.02 Fredoka,sans-serif;
+  color:#282257;
+}
+.tgk-founder-header-copy small{
+  font:900 9px/1.4 Nunito,sans-serif;
+  letter-spacing:.035em;
+  color:#74799c;
+}
+.tgk-founder-page .tgk-founder-desktop-nav{
+  display:flex;
+  flex:1 1 auto;
+  gap:11px;
+  justify-content:center;
+  min-width:0;
+}
+.tgk-founder-page .tgk-founder-desktop-nav a{
+  font-size:12px;
+  white-space:nowrap;
+}
+.tgk-founder-page .tgk-founder-desktop-nav [data-create-store]{
+  background:#f4edff;
+  border:1px solid #e4d8fa;
+  border-radius:999px;
+  color:#5e3ca0;
+  padding:8px 10px;
+}
+.tgk-founder-header-actions{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex:0 0 auto;
+}
+.tgk-founder-account{
+  display:grid;
+  place-items:center;
+  border:1px solid #dcd1fa;
+  background:#f7f2ff;
+  border-radius:12px;
+  width:34px;
+  height:38px;
+  text-decoration:none;
+}
+.tgk-founder-header-actions .basket-btn{
+  padding:11px 10px;
+  font-size:12px;
+  border-radius:13px;
+}
+
+@media (min-width:761px) and (max-width:1180px){
+  .tgk-founder-header-brand{
+    flex-basis:245px;
+    width:245px;
+    max-width:245px;
+    gap:9px;
+  }
+  .tgk-founder-header-media{flex-basis:75px;width:75px;height:76px}
+  .tgk-founder-header-copy strong{font-size:18px}
+  .tgk-founder-header-copy small{font-size:8px}
+  .tgk-founder-page .tgk-founder-desktop-nav{gap:6px}
+  .tgk-founder-page .tgk-founder-desktop-nav a{font-size:10px}
+  .tgk-founder-header-actions .basket-btn{padding:9px 8px;font-size:11px}
+}
+@media(max-width:760px){
+  /* En ambas tiendas la franja amarilla es navegación rápida en móvil. */
+  .tgk-founder-page .site-header.tgk-founder-header{
+    top:48px;
+    height:84px;
+    min-height:84px;
+    padding:6px 13px;
+    gap:9px;
+  }
+  .tgk-founder-header-brand{
+    flex:1 1 auto;
+    width:auto;
+    max-width:none;
+    min-width:0;
+    gap:9px;
+  }
+  .tgk-founder-header-media{
+    flex:0 0 64px;
+    width:64px;
+    height:67px;
+    border-radius:12px;
+  }
+  .tgk-founder-header-copy strong{font-size:clamp(15px,4.35vw,21px);line-height:1.04}
+  .tgk-founder-header-copy small{font-size:8px;line-height:1.2}
+  .tgk-founder-page .tgk-founder-desktop-nav{display:none}
+  .tgk-founder-header-actions{gap:6px}
+  .tgk-founder-header-actions .basket-btn{font-size:0;padding:9px 7px}
+  .tgk-founder-header-actions .basket-btn span{font-size:12px}
+  .tgk-founder-account{width:33px;height:36px}
+  .tgk-founder-page .tgk-platform-signature img{width:37px;height:29px}
+  .tgk-founder-page .tgk-platform-signature strong{font-size:11px}
+  .tgk-founder-page .tgk-platform-signature small{font-size:9px}
+}
+@media(max-width:390px){
+  .tgk-founder-header-media{flex-basis:56px;width:56px;height:59px}
+  .tgk-founder-header-copy strong{font-size:15px}
+  .tgk-founder-header-copy small{font-size:7px}
+  .tgk-founder-page .site-header.tgk-founder-header{gap:5px;padding-inline:8px}
+}
