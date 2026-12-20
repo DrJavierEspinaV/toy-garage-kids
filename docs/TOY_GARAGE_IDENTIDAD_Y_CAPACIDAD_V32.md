@@ -3,7 +3,7 @@
 ## Identidad
 Aplicación y marca de plataforma: **Toy Garage Kids**.
 Lema oficial de trabajo: **Juguetes usados, nuevas aventuras**.
-Descripción corta propuesta para Google Play: **Crea tu tienda de juguetes usados y comparte nuevas aventuras**.
+Descripción corta propuesta para Play Store: **Crea tu tienda de juguetes usados y comparte nuevas aventuras**.
 
 Tiendas: **El Garage de Cristóbal** (fundadora; logo SVG específico) y **La Tienda de Isi** (invitada; logo y tema propios).
 En todas las tiendas la marca Toy Garage Kids se presenta secundaria y el nombre y logo del local son protagonistas.
