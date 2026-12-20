@@ -203,7 +203,7 @@ $('loginForm').addEventListener('submit',async e=>{
   const {error}=await client.auth.signInWithPassword({email:String(v.get('email')).trim(),password:String(v.get('password'))});
   if(error)throw error;
   form.reset();alertMsg('Sesión iniciada.');await refreshSession();
- }catch(err){alertMsg('Error de acceso: '+errorText(err),true);}
+ }catch(err){const invalid=/invalid login credentials/i.test(errorText(err));alertMsg(invalid?'Correo o contraseña incorrectos. Usa «Olvidé mi contraseña» para recuperar el acceso.':'Error de acceso: '+errorText(err),true);}
  finally{setBusy(form,false);}
 });
 $('familySignout').addEventListener('click',async()=>{if(!client)return;await client.auth.signOut();alertMsg('Sesión cerrada.');await refreshSession();});
