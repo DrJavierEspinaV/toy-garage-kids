@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11173a"><title>Panel · Toy Garage Kids</title><link rel="stylesheet" href="./css/styles.css?v=tgk-logo-big-20261021"><link rel="stylesheet" href="./css/payment-options.css?v=29"><link rel="stylesheet" href="./css/battle-arena.css?v=30"><script defer src="./config.js"></script><script type="module" src="./js/admin.js?v=battle30"></script><script type="module" src="./js/battle-owner.js?v=30"></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11173a"><title>Panel · Toy Garage Kids</title><link rel="stylesheet" href="./css/styles.css?v=tgk-logo-big-20261021"><link rel="stylesheet" href="./css/payment-options.css?v=36-store-profiles"><link rel="stylesheet" href="./css/battle-arena.css?v=30"><script defer src="./config.js"></script><script type="module" src="./js/payment-profile.js?v=36"></script><script type="module" src="./js/admin.js?v=battle30"></script><script type="module" src="./js/battle-owner.js?v=30"></script></head>
 <body class="admin-body" data-require-password="true"><header class="admin-header page-shell"><a class="brand" href="./index.html"><img class="brand-logo" src="./assets/toy-garage-kids-logo.webp" alt="Logo de Toy Garage Kids, aplicación de tiendas de juguetes" width="260" height="195"><span class="brand-words">TOY GARAGE <em>KIDS</em><small>CONTROL DE MISIÓN</small><span class="brand-attribution">Tienda: El Garage de Cristóbal</span></span></a><div class="admin-header-right"><a class="action action-light action-small" href="#battleOwnerPane">⚡ Mis Battles</a><a class="action action-light action-small" href="./index.html" target="_blank" rel="noopener">↗ Ver tienda</a><a class="action action-light action-small" href="./familias.html#invitar">🏪 Invitar familias</a><button id="logoutBtn" class="action action-outline action-small" hidden>Cerrar sesión</button></div></header>
 <main class="page-shell admin-main"><div class="admin-intro"><div><span class="section-kicker">PANEL PRIVADO</span><h1>CENTRO DE <span>CONTROL</span></h1><p>Agrega juguetes, sube imágenes y mantén tu catálogo actualizado.</p></div><span id="modeBadge" class="admin-mode">Comprobando...</span></div>
 <section id="loginSection" class="admin-panel login-panel" hidden><h2>🔐 Acceso de adulto administrador</h2><p>Ingresa con la cuenta habilitada en Supabase.</p><form id="loginForm"><label>Correo electrónico<input id="loginEmail" type="email" required autocomplete="username"></label><label>Contraseña<input id="loginPassword" type="password" required autocomplete="current-password"></label><button class="action action-primary" type="submit">Entrar al panel</button><p id="loginError" class="form-error" role="alert"></p></form></section>
@@ -13,6 +13,30 @@
   <label class="tgk-payment-choice"><input type="checkbox" name="arrange_with_adult" checked><span><strong>🤝 A convenir</strong><small>Acuerdo directo con el adulto responsable.</small></span></label>
   <div class="tgk-payment-footer"><button type="submit" class="action action-primary action-small">💾 Guardar formas de pago</button><p id="founderPaymentStatus" role="status" aria-live="polite">No se publicarán números de cuenta ni RUT.</p></div>
  </form>
+<form id="storePaymentProfileForm" class="tgk-owner-payment-profile" hidden>
+ <h3>🏦 Cuenta y botón de pago de esta tienda</h3>
+ <p>Solo el adulto propietario configura estos datos. Por defecto no se publica nada; puedes compartir la cuenta o el enlace únicamente cuando lo autorices.</p>
+ <div class="tgk-owner-payment-grid">
+  <label>Titular de la cuenta<input name="bank_holder" autocomplete="off" maxlength="120" placeholder="Nombre del titular"></label>
+  <label>RUT del titular (opcional)<input name="bank_rut" autocomplete="off" maxlength="30"></label>
+  <label>Banco<input name="bank_name" autocomplete="off" maxlength="80" placeholder="Banco"></label>
+  <label>Tipo de cuenta<input name="bank_account_type" autocomplete="off" maxlength="60" placeholder="Cuenta corriente, vista..."></label>
+  <label>Número de cuenta<input name="bank_account_number" autocomplete="off" maxlength="40"></label>
+  <label>Correo para transferencias (opcional)<input name="bank_email" type="email" autocomplete="off" maxlength="150"></label>
+ </div>
+ <label class="tgk-owner-payment-check"><input name="show_bank_data" type="checkbox"> Mostrar públicamente estos datos y generar su QR bancario (no ejecuta transferencias)</label>
+ <div class="tgk-owner-payment-grid">
+  <label>Proveedor del enlace de pago<select name="online_provider">
+   <option value="webpay">Webpay</option><option value="mercadopago">Mercado Pago</option>
+   <option value="flow">Flow</option><option value="khipu">Khipu</option><option value="otro">Otro proveedor compatible</option>
+  </select></label>
+  <label>Enlace de cobro (HTTPS)<input name="online_payment_url" type="url" maxlength="600" autocomplete="off" placeholder="https://www.webpay.cl/..."></label>
+ </div>
+ <label class="tgk-owner-payment-check"><input name="show_online_payment" type="checkbox"> Publicar botón para abrir el enlace de pago de esta tienda</label>
+ <p class="tgk-owner-payment-hint">El enlace debe pertenecer al comercio del operador. Toy Garage Kids no cobra ni confirma pagos; el adulto vendedor verifica la transacción con su proveedor.</p>
+ <button type="submit" class="tgk-orion-transfer-button">💾 Guardar mis datos de cobro</button>
+ <p id="storePaymentProfileStatus" role="status" aria-live="polite"></p>
+</form>
 </section><section id="battleOwnerPane" class="admin-panel tgk-owner-battles" hidden>
  <h2>⚡ Battle Arena · Mis subastas</h2>
  <p>Activa una subasta para un juguete disponible. Durante la Battle el precio y el plazo quedan protegidos. Los pagos se coordinan entre adultos.</p>
