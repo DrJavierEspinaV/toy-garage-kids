@@ -49,7 +49,7 @@ function showToy(id){
 function toggleBasket(id){
  const toy=toys.find(t=>t.id===id);if(!toy||toy.sale_mode==='battle'||toy.status!=='available'){toast('Este juguete no puede agregarse ahora.');return;}
  if(!basket.includes(id))basket.push(id);
- writeBasket(basket);renderBasket();$('basketCount').textContent=basket.length;toast('🎒 ¡Juguete agregado a tu selección!');
+ resetOrderView();writeBasket(basket);renderBasket();$('basketCount').textContent=basket.length;toast('🎒 ¡Juguete agregado a tu selección!');
  $('toyModal').close();
 }
 function renderBasket(){
@@ -76,11 +76,16 @@ $('closeModal').addEventListener('click',()=>$('toyModal').close());
 $('toyModal').addEventListener('click',event=>{if(event.target===$('toyModal'))$('toyModal').close();});
 $('basketBtn').addEventListener('click',()=>$('basketDialog').showModal());
 $('closeBasket').addEventListener('click',()=>$('basketDialog').close());
-$('basketContent').addEventListener('click',event=>{const b=event.target.closest('[data-remove]');if(!b)return;basket=basket.filter(id=>id!==b.dataset.remove);writeBasket(basket);renderBasket();$('basketCount').textContent=basket.length;});
+$('basketContent').addEventListener('click',event=>{const b=event.target.closest('[data-remove]');if(!b)return;basket=basket.filter(id=>id!==b.dataset.remove);resetOrderView();writeBasket(basket);renderBasket();$('basketCount').textContent=basket.length;});
 $('shareBasket').addEventListener('click',shareSelection);
 watchUpdates(load);load();
 
 // TGK V3.8: carrito fundador. Consulta libre sin folio se mantiene.
+function resetOrderView(){
+  const button=$('createOrderBtn');
+  if(button){button.disabled=false;button.textContent='🧾 Generar solicitud con folio';}
+  const result=$('orderResult');if(result){result.replaceChildren();result.className='tgk-order-result';}
+}
 let generatingFounderOrder=false;
 $('createOrderBtn').addEventListener('click',async()=>{
   if(generatingFounderOrder)return;
@@ -96,7 +101,7 @@ $('createOrderBtn').addEventListener('click',async()=>{
   }catch(error){
     console.error(error);root.replaceChildren();
     const p=document.createElement('p');p.textContent=error?.message||'No se pudo registrar el pedido.';root.append(p);
-    const a=document.createElement('a');a.href='./comprador.html';a.textContent='🛍️ Ingresar como comprador adulto gratuito';root.append(a);
+    const a=document.createElement('a');a.href='./comprador.html?volver='+encodeURIComponent(location.href.split('#')[0]);a.textContent='🛍️ Ingresar como comprador adulto gratuito';root.append(a);
     button.disabled=false;
   }finally{generatingFounderOrder=false;}
 });
