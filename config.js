@@ -9,6 +9,8 @@ window.TGK_CONFIG = {
   authRedirectUrl: 'https://drjavierespinav.github.io/toy-garage-kids/mi-tienda/',
   // URL estable para confirmar el correo de las cuentas gratuitas de compradores.
   authBuyerRedirectUrl: 'https://drjavierespinav.github.io/toy-garage-kids/comprador.html',
+  // Página pública para restablecer contraseñas olvidadas.
+  authRecoveryRedirectUrl: 'https://drjavierespinav.github.io/toy-garage-kids/recuperar.html',
   acquisitionMode: 'pilot', // commercial only after server-side purchase license checks
   playStoreUrl: '', // link to genuine, published Google Play app when ready
   demoStorageKey: 'tgk-demo-v1'
