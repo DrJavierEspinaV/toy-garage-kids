@@ -16,8 +16,9 @@ function returnTarget(){
   const battlePath=new URL('./battle.html',location.href);
   const shopPath=new URL('./tienda.html',location.href);
   const founderPath=new URL('./index.html',location.href);
+  const founderRoot=new URL('./',location.href);
   if(next.origin!==location.origin)return null;
-  if(next.pathname===founderPath.pathname && !next.search)return next.href;
+  if((next.pathname===founderPath.pathname || next.pathname===founderRoot.pathname) && !next.search)return next.href;
   if(next.pathname===shopPath.pathname &&
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(next.searchParams.get('slug')||'') &&
     [...next.searchParams.keys()].every(key=>key==='slug'))return next.href;
