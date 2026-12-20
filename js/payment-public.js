@@ -19,7 +19,7 @@ const msg=s=>{if(result)result.textContent=s;};
 
 function addOrionPaymentDetails(showTransfer){
   if(!root)return;
-  root.querySelectorAll('.tgk-orion-payment-details,.tgk-webpay-pending').forEach(element=>element.remove());
+  root.querySelectorAll('.tgk-orion-payment-details,.tgk-webpay-pending,.tgk-orion-transfer-button').forEach(element=>element.remove());
   if(showTransfer){
     const details=document.createElement('details');
     details.className='tgk-orion-payment-details';
@@ -44,6 +44,25 @@ function addOrionPaymentDetails(showTransfer){
       list.append(term,detail);
     }
     details.append(list);
+    const qrLabel=document.createElement('p');
+    qrLabel.className='tgk-orion-qr-label';
+    qrLabel.textContent='📱 Escanea este QR para copiar los datos al banco (no realiza pagos).';
+    details.append(qrLabel);
+    const qrBox=document.createElement('div');
+    qrBox.className='tgk-orion-transfer-qr';
+    qrBox.setAttribute('aria-label','QR con datos de transferencia a ORION HEALTH SpA');
+    details.append(qrBox);
+    const qrPayload=['DATOS PARA TRANSFERENCIA BANCARIA',...rows.map(([label,value])=>label+': '+value)].join('\\n');
+    if(typeof window.QRCode==='function'){
+      try{
+        new window.QRCode(qrBox,{
+          text:qrPayload,width:220,height:220,colorDark:'#161129',colorLight:'#ffffff',
+          correctLevel:window.QRCode.CorrectLevel.M
+        });
+      }catch(error){console.error(error);qrBox.textContent='QR no disponible. Usa el botón para copiar los datos.';}
+    }else{
+      qrBox.textContent='QR no disponible. Usa el botón para copiar los datos.';
+    }
     const copy=document.createElement('button');
     copy.type='button';copy.className='tgk-orion-copy';
     copy.textContent='📋 Copiar datos para transferencia';
@@ -60,7 +79,15 @@ function addOrionPaymentDetails(showTransfer){
       }
     });
     details.append(copy,status);
-    root.append(details);
+    const cta=document.createElement('button');
+    cta.type='button';
+    cta.className='tgk-orion-transfer-button';
+    cta.textContent='🏦 Ver QR y datos para transferir';
+    cta.addEventListener('click',()=>{
+      details.open=!details.open;
+      if(details.open)details.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+    root.append(cta,details);
   }
   const webpay=document.createElement('p');
   webpay.className='tgk-webpay-pending';
