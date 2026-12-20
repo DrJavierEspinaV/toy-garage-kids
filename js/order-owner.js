@@ -15,7 +15,7 @@ function buildOwnerMessage(order,kind='confirmed'){
       '¡Hola! Ya verificamos el pago de '+order.order_number+'.',
       'Gracias por tu compra. Coordinemos la entrega del juguete con el adulto responsable.',
       'No compartas direcciones personales ni información de menores.'
-    ].join('\\n');
+    ].join('\n');
   }
   return [
     '🧸 TOY GARAGE KIDS · PEDIDO CONFIRMADO',
@@ -26,13 +26,13 @@ function buildOwnerMessage(order,kind='confirmed'){
     paymentUrl?'💳 Webpay de esta tienda: '+paymentUrl:'El pago se coordina directamente con el adulto vendedor.',
     'Indica el folio al pagar si Webpay permite agregar referencia. Después comparte el comprobante con este mismo folio.',
     'La entrega se coordina entre adultos después de verificar el abono.'
-  ].join('\\n');
+  ].join('\n');
 }
 function ownerContactLink(contact,message,subject){
   const value=String(contact||'').trim();
-  if(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value))
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
     return 'mailto:'+encodeURIComponent(value)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
-  const digits=value.replace(/\\D/g,'');
+  const digits=value.replace(/\D/g,'');
   if(digits.length>=9&&digits.length<=15)
     return 'https://wa.me/'+digits+'?text='+encodeURIComponent(message);
   return '';
