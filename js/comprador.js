@@ -13,16 +13,22 @@ function returnTarget(){
  if(!raw)return null;
  try{
   const next=new URL(raw,location.href);
-  const path=new URL('./battle.html',location.href);
-  const query=next.searchParams;
-  if(next.origin!==location.origin||next.pathname!==path.pathname||
-    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(query.get('slug')||'')||
-    !/^[a-f0-9-]{36}$/i.test(query.get('toy')||''))return null;
+  const battlePath=new URL('./battle.html',location.href);
+  const shopPath=new URL('./tienda.html',location.href);
+  const founderPath=new URL('./index.html',location.href);
+  if(next.origin!==location.origin)return null;
+  if(next.pathname===founderPath.pathname && !next.search)return next.href;
+  if(next.pathname===shopPath.pathname &&
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(next.searchParams.get('slug')||'') &&
+    [...next.searchParams.keys()].every(key=>key==='slug'))return next.href;
+  if(next.pathname!==battlePath.pathname ||
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(next.searchParams.get('slug')||'') ||
+    !/^[a-f0-9-]{36}$/i.test(next.searchParams.get('toy')||''))return null;
   return next.href;
  }catch{return null;}
 }
 const destination=returnTarget();
-if(destination){returnLink.href=destination;}
+if(destination){returnLink.href=destination;returnLink.textContent='↩️ Volver a mi tienda o Battle';}
 else{ returnLink.href='./plataforma.html#tiendas';returnLink.textContent='🧸 Explorar tiendas y Battles';}
 function show(view){auth.hidden=view!=='auth';activate.hidden=view!=='activate';account.hidden=view!=='account';}
 function errorMsg(err){return err?.message||'No se pudo completar la operación';}
@@ -42,6 +48,7 @@ async function render(){
  show('account');$('buyerEmail').textContent=user.email||'Cuenta adulta confirmada';
  notice('✓ Perfil comprador gratuito activo. Puedes explorar, participar en subastas y consultar tus mensajes.');
  await refreshBidsAndNotices();
+ await refreshMyOrders();
 }
 async function refreshBidsAndNotices(){
  if(!user)return;
@@ -76,6 +83,27 @@ async function refreshBidsAndNotices(){
   }
   notices.append(box);
  }
+}
+async function refreshMyOrders(){
+  const list=$('buyerOrdersList');
+  if(!user||!list)return;
+  const {data,error}=await client.from('tgk_orders')
+    .select('order_number,total_clp,status,created_at,items')
+    .eq('buyer_user_id',user.id).order('created_at',{ascending:false}).limit(35);
+  list.replaceChildren();
+  if(error){list.append(text('p','No se pudieron consultar las solicitudes: '+error.message));return;}
+  if(!data?.length){list.append(text('p','Aún no has registrado solicitudes numeradas.'));return;}
+  const names={requested:'Pendiente de confirmar',confirmed:'Confirmada · pago por verificar',
+    paid:'Pago verificado por el vendedor',cancelled:'Cancelada'};
+  for(const order of data){
+    const article=text('article','','buyer-item');
+    article.append(text('strong','🧾 '+order.order_number+' · '+money(order.total_clp)));
+    article.append(text('p',(names[order.status]||order.status)+' · '+new Date(order.created_at).toLocaleString('es-CL')));
+    const description=(Array.isArray(order.items)?order.items:[])
+      .map(item=>String(item.title||'Juguete')).join(' · ');
+    article.append(text('small',description));
+    list.append(article);
+  }
 }
 function formBusy(form,on){
  const button=form.querySelector('button[type=submit]');if(button)button.disabled=on;
@@ -147,7 +175,7 @@ $('buyerSignout').addEventListener('click',async()=>{
  else{user=null;await render();}
 });
 $('buyerRefresh').addEventListener('click',async()=>{
- try{await refreshBidsAndNotices();notice('✓ Ofertas y mensajes actualizados.');}
+ try{await Promise.all([refreshBidsAndNotices(),refreshMyOrders()]);notice('✓ Ofertas, solicitudes y mensajes actualizados.');}
  catch(err){notice('No se pudieron actualizar los datos: '+errorMsg(err));}
 });
 async function start(){
