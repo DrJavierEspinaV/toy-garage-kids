@@ -29,6 +29,7 @@ function error(message){
 }
 function put(ids){
  cart=[...new Set(ids)].filter(id=>toys.some(t=>t.id===id && t.status==='available' && t.sale_mode!=='battle'));
+ resetOrderView();
  try{localStorage.setItem(cartKey,JSON.stringify(cart));}catch{/* navegadores privados */}
  $('basketCount').textContent=cart.length;
  renderCart();
@@ -257,6 +258,11 @@ main().catch(e=>{console.error(e);error('Error al cargar el catálogo de esta fa
 
 
 // TGK V3.8: solicitudes reales solo con cuenta compradora adulta.
+function resetOrderView(){
+  const button=$('createOrderBtn');
+  if(button){button.disabled=false;button.textContent='🧾 Generar solicitud con folio';}
+  const result=$('orderResult');if(result){result.replaceChildren();result.className='tgk-order-result';}
+}
 let generatingFamilyOrder=false;
 $('createOrderBtn').addEventListener('click',async()=>{
   if(generatingFamilyOrder||!store)return;
@@ -272,7 +278,7 @@ $('createOrderBtn').addEventListener('click',async()=>{
   }catch(error){
     console.error(error);root.replaceChildren();
     const p=document.createElement('p');p.textContent=error?.message||'No se pudo registrar el pedido.';root.append(p);
-    const a=document.createElement('a');a.href='./comprador.html';a.textContent='🛍️ Ingresar como comprador adulto gratuito';root.append(a);
+    const a=document.createElement('a');a.href='./comprador.html?volver='+encodeURIComponent(location.href.split('#')[0]);a.textContent='🛍️ Ingresar como comprador adulto gratuito';root.append(a);
     button.disabled=false;
   }finally{generatingFamilyOrder=false;}
 });
