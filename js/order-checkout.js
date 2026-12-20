@@ -57,7 +57,7 @@ export async function createOrder({slug,toys,name,contact,adultConfirmed,website
 /* La consulta de WhatsApp siempre parte de un folio PERSISTIDO, jamás de un carrito suelto. */
 export function buildOrderInquiry(order,storeName,catalogueUrl){
   return [
-    '🧸 TOY GARAGE KIDS · SOLICITUD DE COMPRA',
+    '🧸 '+String(storeName||'Mi Tiendita Familiar').trim().toLocaleUpperCase('es-CL')+' · SOLICITUD DE COMPRA',
     'Tienda: '+storeName,
     '🧾 N.º DE PEDIDO: '+order.order_number,
     '',
