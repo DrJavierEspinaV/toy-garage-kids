@@ -87,3 +87,32 @@
 .tgk-owner-order-items{overflow-wrap:anywhere}
 .tgk-owner-order-actions{display:flex;gap:8px;flex-wrap:wrap}
 .tgk-owner-order-actions button{max-width:100%;white-space:normal}
+
+
+/* TGK V4.2 — Pedido con folio sin cuenta: datos mínimos del adulto responsable. */
+.tgk-guest-checkout{
+  display:flex;flex-direction:column;gap:11px;width:100%;max-width:100%;
+  padding:15px 17px;border:1px solid #e5dcfb;border-radius:13px;background:#faf8ff;
+  box-sizing:border-box;
+}
+.tgk-guest-checkout .tgk-checkout-label{
+  font:900 14px/1.35 Nunito,Arial,sans-serif;color:#342369;margin:0;
+}
+.tgk-guest-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.tgk-guest-fields label{display:flex;flex-direction:column;gap:5px;font:800 12px/1.45 Nunito,Arial,sans-serif;color:#34275e}
+.tgk-guest-fields input{
+  display:block;width:100%;min-width:0;padding:11px 12px;background:white;
+  border:1px solid #d7d0ed;border-radius:10px;font:700 13px Nunito,Arial,sans-serif;
+  color:#25214e;box-sizing:border-box;
+}
+.tgk-guest-fields input:focus-visible{outline:3px solid #aa90fb;outline-offset:1px}
+.tgk-guest-adult{display:flex;align-items:flex-start;gap:9px;font:800 12px/1.5 Nunito,Arial,sans-serif;color:#352c62;cursor:pointer}
+.tgk-guest-adult input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0}
+.tgk-checkout-privacy{font:700 11px/1.45 Nunito,Arial,sans-serif;color:#6d6680;margin:0!important}
+.tgk-guest-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.tgk-owner-order-contact{overflow-wrap:anywhere;color:#392c67!important;background:#f0edff;border-radius:8px;padding:8px 10px}
+@media(max-width:520px){
+  .tgk-guest-checkout{padding:12px}
+  .tgk-guest-fields{grid-template-columns:1fr}
+  .tgk-create-order{width:100%}
+}
