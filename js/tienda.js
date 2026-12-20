@@ -1,4 +1,4 @@
-import {createOrder,showOrderResult} from './order-checkout.js?v=38';
+import {createOrder,showOrderResult} from './order-checkout.js?v=42';
 /* Toy Garage Kids · V2.0: catálogo público independiente, navegación y consultas.
  * No se realizan pagos, reservas ni ofertas reales.
  * Cada carrito se guarda únicamente bajo el identificador de su propia tienda.
@@ -257,10 +257,10 @@ async function main(){
 main().catch(e=>{console.error(e);error('Error al cargar el catálogo de esta familia.');});
 
 
-// TGK V3.8: solicitudes reales solo con cuenta compradora adulta.
+// TGK V4.2: solicitudes numeradas abiertas a adultos sin crear cuenta.
 function resetOrderView(){
   const button=$('createOrderBtn');
-  if(button){button.disabled=false;button.textContent='🧾 Generar solicitud con folio';}
+  if(button){button.disabled=false;button.textContent='🧾 Solicitar pedido con folio · Sin registro';}
   const result=$('orderResult');if(result){result.replaceChildren();result.className='tgk-order-result';}
 }
 let generatingFamilyOrder=false;
@@ -272,13 +272,16 @@ $('createOrderBtn').addEventListener('click',async()=>{
   if(!selected.length){root.textContent='Primero agrega juguetes disponibles a tu selección.';return;}
   generatingFamilyOrder=true;button.disabled=true;root.textContent='Registrando solicitud numerada...';
   try{
-    const order=await createOrder({slug:store.slug,toys:selected});
+    const order=await createOrder({slug:store.slug,toys:selected,
+      name:$('guestName').value,contact:$('guestContact').value,
+      adultConfirmed:$('guestAdultConfirm').checked,website:$('guestWebsite').value
+    });
     showOrderResult(root,order,store.display_name);
     button.textContent='✓ Folio registrado';
   }catch(error){
     console.error(error);root.replaceChildren();
     const p=document.createElement('p');p.textContent=error?.message||'No se pudo registrar el pedido.';root.append(p);
-    const a=document.createElement('a');a.href='./comprador.html?volver='+encodeURIComponent(location.href.split('#')[0]);a.textContent='🛍️ Ingresar como comprador adulto gratuito';root.append(a);
+    // No se exige registro: ante un error el adulto puede corregir el formulario y reintentar.
     button.disabled=false;
   }finally{generatingFamilyOrder=false;}
 });
