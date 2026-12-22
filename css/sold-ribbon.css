@@ -36,6 +36,8 @@
 .toy-card.is-sold .card-visual .grade-badge{
   z-index:7; /* El nivel sigue siendo visible. */
 }
+/* Prioridad sobre estilos específicos del catálogo de tiendas familiares. */
+.family-public-page #catalogGrid .toy-card.is-sold .card-visual .grade-badge{z-index:7}
 @media(max-width:600px){
   .toy-card.is-sold .card-visual .toy-sold-ribbon{
     min-height:39px;
