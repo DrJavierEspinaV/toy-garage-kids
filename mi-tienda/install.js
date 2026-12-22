@@ -34,7 +34,7 @@
   if(!authorized||isInstalled)return;
   help.textContent=deferred
    ?'Esta cuenta tiene una tienda activada. Puedes instalar la versión piloto en este dispositivo.'
-   :'Si Chrome no muestra el botón, abre el menú ⋮ y selecciona «Instalar aplicación» después de iniciar sesión. El panel seguirá requiriendo contraseña.';
+   :'Si Chrome no muestra el botón, abre el menú ⋮ y selecciona «Instalar aplicación» después de iniciar sesión. La sesión permanecerá activa hasta cerrar sesión; en equipos compartidos, utiliza Salir.';
  }
  function enableManifest(){
   if(manifest)return;
@@ -48,7 +48,7 @@
   // Solo registrar el SW tras autenticar a un propietario real.
   try{
    if('serviceWorker' in navigator&&location.protocol==='https:'){
-    await navigator.serviceWorker.register('./sw.js?v=28',{scope:'./'});
+    await navigator.serviceWorker.register('./sw.js?v=47',{scope:'./'});
    }
   }catch(err){console.warn('Service worker de prueba no disponible',err);}
  }
