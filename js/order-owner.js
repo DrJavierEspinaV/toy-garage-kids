@@ -1,6 +1,6 @@
 /* Toy Garage Kids V4.3 · Solicitudes por tienda y mensajes con folio al confirmar.
    Nunca marca pagos automáticamente: solo el adulto vendedor verifica el abono. */
-import {getClient,money} from './common.js?v=auth-v27';
+import {getClient,money} from './common.js?v=auth-v47';
 
 const panel=document.getElementById('tgkOwnerOrdersPanel');
 const list=document.getElementById('tgkOwnerOrdersList');
