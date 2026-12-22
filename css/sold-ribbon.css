@@ -1,0 +1,45 @@
+/* Toy Garage Kids V4.7 · Estado VENDIDO visible en todas las tiendas.
+   Banda únicamente decorativa sobre fotos; el estado real procede de Supabase. */
+.toy-card.is-sold .card-visual{
+  position:relative;
+  overflow:hidden;
+}
+.toy-card.is-sold .card-visual .status-badge.sold{
+  display:none; /* La banda diagonal reemplaza el pequeño sello gris. */
+}
+.toy-card.is-sold .card-visual .toy-sold-ribbon{
+  position:absolute;
+  left:-20%;
+  top:50%;
+  width:140%;
+  min-height:48px;
+  transform:translateY(-50%) rotate(-19deg);
+  transform-origin:center center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  padding:9px 12px;
+  background:linear-gradient(105deg,#a80d23 0%,#e4283a 48%,#b30a27 100%);
+  color:#fff;
+  font:1000 clamp(16px,2.3vw,24px)/1.15 Nunito,Arial,sans-serif;
+  letter-spacing:.09em;
+  text-shadow:0 2px 4px rgba(35,0,13,.5);
+  border-top:2px solid rgba(255,255,255,.55);
+  border-bottom:2px solid rgba(255,255,255,.55);
+  box-shadow:0 4px 16px rgba(76,0,13,.5);
+  z-index:6;
+  pointer-events:none;
+  user-select:none;
+  text-align:center;
+}
+.toy-card.is-sold .card-visual .grade-badge{
+  z-index:7; /* El nivel sigue siendo visible. */
+}
+@media(max-width:600px){
+  .toy-card.is-sold .card-visual .toy-sold-ribbon{
+    min-height:39px;
+    padding:6px 10px;
+    font-size:clamp(13px,3.8vw,19px);
+  }
+}
