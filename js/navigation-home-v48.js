@@ -6,14 +6,14 @@
     if(!link)return;
     event.preventDefault();
     const clean=location.pathname+location.search;
-    if(location.hash==='#inicio')history.replaceState(history.state,'',clean);
+    if(location.hash)history.replaceState(history.state,'',clean);
     window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   }
   document.addEventListener('click',backToTop);
   function recoverDeepLink(){
     if(location.hash!=='#inicio')return;
     history.replaceState(history.state,'',location.pathname+location.search);
-    requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
+    requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'auto'}));
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',recoverDeepLink,{once:true});
   else recoverDeepLink();
