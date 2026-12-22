@@ -13,16 +13,16 @@ let supabasePromise;
 export async function getClient(){
   if(!isLive())return null;
   if(!supabasePromise){
-   // Un panel administrativo NO recupera credenciales de otra pestaña o sesión previa.
-   // Se requiere ingresar la contraseña en cada visita y al recargar.
-   const passwordRequired=document.body?.dataset?.requirePassword==='true';
+   // Una sola sesión de propietario para Mi Tienda y Centro de Control.
+   // La sesión permanece hasta cerrar sesión; cada vista verifica permisos con Auth y RLS.
+   const ownerPanel=document.body?.dataset?.ownerPanel==='true';
    supabasePromise=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
     .then(({createClient})=>createClient(CONFIG.supabaseUrl,CONFIG.supabasePublishableKey,{
       auth:{
-        persistSession:!passwordRequired,
+        persistSession:true,
         autoRefreshToken:true,
-        detectSessionInUrl:!passwordRequired,
-        ...(document.body?.dataset?.appMode==='standalone'?{storageKey:'tgk-mi-tienda-auth-v1'}:{})
+        detectSessionInUrl:true,
+        ...(ownerPanel?{storageKey:'tgk-owner-session-v47'}:{})
       }
     }));
   }
