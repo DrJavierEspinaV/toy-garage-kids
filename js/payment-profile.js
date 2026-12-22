@@ -1,5 +1,5 @@
 /* TGK V3.6: cada tienda controla sus datos de cobro. Nunca reutilizar perfiles de otra familia. */
-import {getClient} from './common.js?v=auth-v27';
+import {getClient} from './common.js?v=auth-v47';
 
 const fields=['bank_holder','bank_rut','bank_name','bank_account_type','bank_account_number','bank_email','show_bank_data','online_provider','online_payment_url','show_online_payment'];
 const blank=()=>({
