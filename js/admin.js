@@ -1,4 +1,4 @@
-import {readToys,readSettings,writeToy,removeToy,writeSettings,getClient,isLive,newId,uploadPhoto,money,escapeHtml,drawToy,grades,statuses,toast,watchUpdates,safeImageUrl} from './common.js?v=auth-v27';
+import {readToys,readSettings,writeToy,removeToy,writeSettings,getClient,isLive,newId,uploadPhoto,money,escapeHtml,drawToy,grades,statuses,toast,watchUpdates,safeImageUrl} from './common.js?v=auth-v47';
 import {getPaymentOptions,savePaymentOptions} from './payment-data.js?v=29';
 const $=id=>document.getElementById(id);
 let toys=[],settings={},selectedPhotos=[],incomingFiles=[],editingId=null,isSaving=false;
