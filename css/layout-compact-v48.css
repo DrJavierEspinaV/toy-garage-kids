@@ -173,7 +173,7 @@
   body.tgk-founder-page #inicio .hero-text p{font-size:13px;line-height:1.4}
   body.tgk-founder-page #inicio .hero-actions{margin:14px 0 17px;gap:8px}
   body.tgk-founder-page #inicio .hero-actions .action{padding:10px 12px;font-size:11px}
-  body.tgk-founder-page #inicio .hero-art{height:195px;transform:scale(.53);margin:-22px auto -20px}
+  body.tgk-founder-page #inicio .hero-art{height:195px;width:100%;transform:scale(.53);margin:-22px 0 -20px}
   body.family-public-page #inicio .family-store-hero{min-height:0}
   .tgk-founder-page .catalog-section,.family-public-page .catalog-section{padding-top:28px;padding-bottom:37px}
   .tgk-founder-page .catalog-grid,.family-public-page .catalog-grid{gap:9px}
