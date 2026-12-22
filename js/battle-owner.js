@@ -1,7 +1,7 @@
 /* Battle Arena V1: panel adulto común, sin tocar inventarios previos.
  * La base valida servidor, bloqueo concurrente, plazos y permisos.
  */
-import {getClient,isLive,money} from './common.js?v=auth-v27';
+import {getClient,isLive,money} from './common.js?v=auth-v47';
 const $=id=>document.getElementById(id);
 const root=$('battleOwnerPane'),form=$('tgkLaunchBattleForm');
 let client,owner=null,busy=false;
