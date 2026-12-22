@@ -1,4 +1,4 @@
-import {getClient,isLive,compressImage,money,newId,copyText,safeImageUrl} from './common.js?v=auth-v27';
+import {getClient,isLive,compressImage,money,newId,copyText,safeImageUrl} from './common.js?v=auth-v47';
 import {getPaymentOptions,savePaymentOptions} from './payment-data.js?v=29';
 const $=id=>document.getElementById(id);
 const SITE_ROOT=new URL('../',import.meta.url);
