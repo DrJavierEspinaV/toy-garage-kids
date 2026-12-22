@@ -56,6 +56,7 @@ function imageFor(t){
     t.status==='available'?(t.sale_mode==='battle'?'⚡ BATTLE':'● DISPONIBLE'):(statuses[t.status]||t.status).toUpperCase());
  shell.append(badge);
  shell.append(node('span','grade-badge','NIVEL '+(t.grade||'B')));
+ if(t.status==='sold')shell.append(node('span','toy-sold-ribbon','😢 VENDIDO'));
  return shell;
 }
 function renderFilters(){
@@ -73,7 +74,7 @@ function renderCatalogue(){
  $('catalogCounter').textContent=filtered.length+' FICHAS';
  $('catalogEmpty').hidden=filtered.length>0;
  for(const t of filtered){
-  const card=node('article','toy-card grade-'+(t.grade||'B'));
+  const card=node('article','toy-card grade-'+(t.grade||'B')+(t.status==='sold'?' is-sold':''));
   card.append(imageFor(t));
   const body=node('div','card-body');
   body.append(node('div','type-label',(categories[t.category]||'⭐')+' '+t.category.toUpperCase()),node('h3','',t.title));
