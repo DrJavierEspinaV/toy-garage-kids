@@ -1,5 +1,5 @@
 /* PWA solo de familias. No controla las páginas de la tienda fundadora. */
-const CACHE='tgk-mi-tienda-shell-v28';
+const CACHE='tgk-mi-tienda-shell-v47';
 const SHELL=['./','./index.html','./app.css?v=22-founder-panel','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()).catch(()=>{}));
